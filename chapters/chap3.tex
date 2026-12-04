@@ -1,0 +1,380 @@
+\chapter{计算机硬件系统}
+
+\section{计算机基本工作原理}
+
+\subsection{指令、指令系统、程序}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{figure/3.1.1.pdf}
+	\caption{指令、指令系统、程序}
+	\label{fig:指令指令系统程序}
+\end{figure}
+
+\subsubsection{指令的结构/组成形式}
+
+\begin{center}
+	\begin{tikzpicture}[font=\small]
+		\draw (0,0) rectangle (6.4,-1.6);
+		\draw (2.0,0) -- (2.0,-1.6);
+		
+		\node at (1.0,-0.5)  {\textbf{ADD}};
+		\node at (3.05,-0.5) {\textbf{AX}};
+		\node at (5.4,-0.5)  {\textbf{BX}};
+		
+		\node at (1.0,-1.15)  {\footnotesize 操作码};
+		\node at (3.05,-1.15) {\footnotesize 目标操作数};
+		\node at (5.4,-1.15)  {\footnotesize 源操作数};
+	\end{tikzpicture}
+\end{center}
+
+这条指令写作 \texttt{ADD AX, BX}，含义是 \textbf{AX ← AX + BX}：
+
+\begin{itemize}
+	\item \textbf{操作码 ADD}：说明指令的功能，告诉 CPU 做加法
+	\item \textbf{目标操作数 AX}：既是被加数，也是结果的存放位置
+	\item \textbf{源操作数 BX}：另一个加数
+\end{itemize}
+
+另注：（操作码）+（地址码）
+
+
+\subsubsection{指令执行的一般过程}
+
+\begin{center}
+	\begin{tikzpicture}[
+		mystep/.style={font=\bfseries, text=navycolor, inner sep=2pt},
+		arr/.style={-{Stealth[length=3mm]}, line width=1pt, draw=arrowcolor}
+		]
+		\node[mystep] (a) {取指令};
+		\node[mystep, right=0.6cm of a] (b) {分析指令};
+		\node[mystep, right=0.6cm of b] (c) {读取操作数};
+		\node[mystep, right=0.6cm of c] (d) {执行指令};
+		\node[mystep, right=0.6cm of d] (e) {存放结果};
+		
+		\draw[arr] (a) -- (b);
+		\draw[arr] (b) -- (c);
+		\draw[arr] (c) -- (d);
+		\draw[arr] (d) -- (e);
+	\end{tikzpicture}
+\end{center}
+
+\vspace{-20pt}
+
+\subsubsection{程序的执行方式}
+
+\begin{center}
+	\scalebox{0.6}{%
+		\begin{tikzpicture}[
+			pbox/.style={draw=cyan!45, fill=cyan!8, line width=0.9pt,
+				minimum width=5.0cm, minimum height=1.3cm,
+				font=\bfseries\large, text=red!60!black, rounded corners=5pt,
+				drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.2}},
+			pbar/.style={draw=cyan!45, fill=cyan!8, line width=0.9pt,
+				minimum width=5.0cm, minimum height=1.3cm,
+				font=\bfseries\large, text=red!60!black,
+				drop shadow={shadow xshift=1.5pt, shadow yshift=-1.5pt, opacity=0.2}},
+			pdia/.style={diamond, draw=cyan!45, fill=cyan!8, line width=0.9pt,
+				minimum width=6.0cm, minimum height=2.0cm, inner sep=1pt,
+				font=\bfseries\large, text=red!60!black},
+			parr/.style={-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.1pt, draw=red!65!black},
+			pline/.style={line width=1.1pt, draw=red!65!black}
+			]
+			\node[pbox] (prog)   at (0,0)      {程序};
+			\node[pbar] (fetch)  at (0,-2.4)   {取指令};
+			\node[pbar] (decode) at (0,-4.8)   {分析指令};
+			\node[pdia] (check)  at (0,-7.5)   {结束指令?};
+			\node[pbar] (exec)   at (0,-10.4)  {执行指令};
+			\node[pbox] (fin)    at (6.4,-9.2) {结束};
+			
+			\draw[parr] (prog.south)   -- (fetch.north);
+			\draw[parr] (fetch.south)  -- (decode.north);
+			\draw[parr] (decode.south) -- (check.north);
+			\draw[parr] (check.south)  -- (exec.north);
+			\draw[parr] (check.east)   -| (fin.north);
+			
+			\node at (4.0,-7.15)  {\large 是};
+			\node at (-0.75,-9.1) {\large 否};
+			
+			\draw[pline] (exec.south) -- (0,-12.0) -- (-5.2,-12.0) -- (-5.2,-1.45) -- (0,-1.45);
+	\end{tikzpicture}}
+\end{center}
+
+\begin{enumerate}
+	\item \textbf{顺序执行}\\
+	一条指令执行完后再执行下一条指令；各个功能部件（取、分析、执行指令的部件）不能同时工作、效率低。
+	\item \textbf{并行执行}\\
+	同时执行两条或多条指令；各个功能部件可以同时工作、效率高、难控制。
+\end{enumerate}
+
+\section{计算机系统的构成}
+
+\subsection{冯·诺依曼计算机工作原理（以运算器为核心）}
+
+\begin{center}
+	\begin{tikzpicture}[
+		vbox/.style={draw, line width=0.8pt, minimum width=2.8cm, minimum height=1.3cm,
+			font=\large, text=blue!45!black},
+		vdata/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black},
+		vctrl/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black, dashed}
+		]
+		\node[vbox] (in)  at (0,0)     {输入设备};
+		\node[vbox] (alu) at (4.8,0)   {运算器};
+		\node[vbox] (mem) at (4.8,2.6) {存储器};
+		\node[vbox] (cu)  at (4.8,-2.6){控制器};
+		\node[vbox] (out) at (9.6,0)   {输出设备};
+		
+		% 数据流（实线）
+		\draw[vdata] (in.east)  -- (alu.west);
+		\draw[vdata] (alu.east) -- (out.west);
+		\draw[{Stealth[length=3mm]}-{Stealth[length=3mm]}, line width=1pt] (alu.north) -- (mem.south);
+		\draw[vdata] (out.north) -- (9.6,2.6) -- (mem.east);
+		
+		% 控制流（虚线）
+		\draw[vctrl] (cu.west) -- (0.0,-2.6) -- (0.0,-0.75);
+		\draw[vctrl] (cu.east) -- (9.6,-2.6) -- (9.6,-0.75);
+		\draw[vctrl] (cu.west) -- (2.6,-2.6) -- (2.6,2.6) -- (mem.west);
+		\draw[vctrl] (cu.north) -- (alu.south);
+		
+		% 图例
+		\draw[vdata] (-1.2,-4.9) -- (-0.2,-4.9) node[right=4pt] {\normalsize 数据流};
+		\draw[vctrl] (4.4,-4.9)  -- (5.4,-4.9)  node[right=4pt] {\normalsize 控制流};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{现代计算机工作原理（以存储器为核心）}
+
+\begin{center}
+	\begin{tikzpicture}[
+		vbox/.style={draw, line width=0.8pt, minimum width=2.8cm, minimum height=1.3cm,
+			font=\large, text=blue!45!black},
+		vdata/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black},
+		vctrl/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black, dashed}
+		]
+		\node[vbox] (in)  at (0,0)     {输入设备};
+		\node[vbox] (mem) at (4.8,0)   {存储器};
+		\node[vbox] (out) at (9.6,0)   {输出设备};
+		\node[vbox] (alu) at (4.8,2.4) {运算器};
+		\node[vbox] (cu)  at (4.8,-2.4){控制器};
+		
+		% 数据流（实线）
+		\draw[vdata] (in.east)  -- (mem.west);
+		\draw[vdata] (mem.east) -- (out.west);
+		\draw[{Stealth[length=3mm]}-{Stealth[length=3mm]}, line width=1pt] (mem.north) -- (alu.south);
+		\draw[{Stealth[length=3mm]}-{Stealth[length=3mm]}, line width=1pt] (mem.south) -- (cu.north);
+		
+		% 控制流（虚线）
+		\draw[vctrl] (cu.west) -- (0.0,-2.4) -- (0.0,-0.75);
+		\draw[vctrl] (cu.east) -- (9.6,-2.4) -- (9.6,-0.75);
+		\draw[vctrl] (cu.west) -- (2.6,-2.4) -- (2.6,2.4) -- (alu.west);
+		
+		% 图例
+		\draw[vdata] (-1.2,-4.6) -- (-0.2,-4.6) node[right=4pt] {\normalsize 数据流};
+		\draw[vctrl] (4.4,-4.6)  -- (5.4,-4.6)  node[right=4pt] {\normalsize 控制流};
+	\end{tikzpicture}
+\end{center}
+
+运算器和控制器简称为中央处理器（CPU，Central Processing Unit），输入设备和输出设备统称为I/O设备。因此，现代计算机可认为由三大部分组成：CPU，I/O 设备，主存储器。
+
+\subsection{各部件功能}
+
+\begin{enumerate}
+	\item \textbf{运算器}：完成算术运算和逻辑运算，并将运算的中间结果暂存在运算器内。
+	\item \textbf{储存器}：存放数据和程序。
+	\item \textbf{控制器}：控制、指挥程序和数据的输入、运行及处理运算结果。
+	\item \textbf{输入设备}：将人们熟悉的信息形式转换为机器能识别的信息形式。
+	\item \textbf{输出设备}：将计算机运算结果转换为人们熟悉的信息。
+\end{enumerate}
+
+\subsection{计算机系统的概念结构}
+
+\begin{center}
+	\begin{forest}
+		for tree={
+			grow=east,
+			parent anchor=east,
+			child anchor=west,
+			edge={draw=black, line width=0.8pt},
+			l sep=12mm,
+			s sep=5mm,
+			anchor=west,
+			font=\small,
+			inner sep=2pt,
+		}
+		[计算机系统
+		[硬件系统
+		[主机
+		[中央处理器]
+		[内存储器]
+		[I/O 接口]
+		[总线]
+		]
+		[外部设备
+		[外部存储器（硬盘、光盘、优盘）]
+		[输入设备（键盘、鼠标、扫描仪）]
+		[输出设备（显示器、打印机）]
+		[其它（网卡、显卡、声卡、视频卡）]
+		]
+		]
+		[软件系统
+		[系统软件
+		[操作系统]
+		[语言编译系统]
+		[工具软件]
+		[网络系统]
+		]
+		[应用软件
+		[OA 软件]
+		[管理信息系统]
+		[图像处理系统]
+		]
+		]
+		]
+	\end{forest}
+\end{center}
+
+\subsection{内存与外存区别}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.0}
+	\begin{tabular}{@{}cc@{}}
+		\toprule[1.2pt]
+		\textbf{内存储器} & \textbf{外存储器} \\
+		\midrule[0.8pt]
+		CPU 直接访问，速度快 & CPU 不能直接访问，速度慢 \\
+		用于执行程序 & 用于存放系统 \\
+		信息暂时存放 & 信息永久保留 \\
+		价格贵 & 价格便宜 \\
+		不便于交流 & 便于交流 \\
+		\bottomrule[1.2pt]
+	\end{tabular}
+\end{center}
+
+\section{总线与输入输出系统}
+
+\subsection{总线及其分类}
+
+\textbf{总线}：是【\textbf{连接}】【\textcolor{red}{计算机各部件}】的一簇【\textcolor{blue}{公共信号线}】，是计算机中【各个部件】之间【\textbf{传送}】【\textcolor{red}{地址、数据和控制信息}】的【\textcolor{blue}{公共通道}】。
+
+\vspace{10pt}
+
+CPU 内部的总线称为内部总线，CPU、存储器和 I/O 接口之间的总线称为外部总线。
+
+常见总线有以下几种：
+
+\begin{enumerate}
+	\item \textbf{CPU 总线}：CPU 内部链接各寄存器及运算部件之间的总线。\\
+	CPU 总线分为地址总线（AB）、数据总线（DB）、控制总线（CB）。
+	\item \textbf{系统总线}：CPU 同计算机系统的其它高速功能部件（如储存器、通道等）互相链接的总
+	线\\
+	系统总线分为地址总线、数据总线、控制总线。
+	\item \textbf{I/O 总线}：中、低速 I/O 设备之间互相连接的总线。
+\end{enumerate}
+
+\subsection{基本输入输出方式}
+
+\begin{enumerate}
+	\item \textbf{程序控制方式}:\\
+	CPU 效率低，数据传送的实时性差，速度较慢。适用于简单、低速外部设备。
+	\item \textbf{中断控制方式}：\\	
+	中断源有内部中断、外部中断两种。外设在需要时向 CPU 提出请求，CPU 再去为它服务。服务结束后或在外设不需要时，CPU 可执行自己的程序。	\\
+	\textbf{优点}：CPU 效率高，实时性好，速度快。\\	
+	\textbf{缺点}：程序编制较为复杂。	
+	\item \textbf{直接存储器存取方式}（Direct Memory Access，DMA）：\\
+	外设直接与存储器进行数据交换，CPU 不再担当数据传输的中介，由硬件直接实现数据的传送。	
+	\item \textbf{通道控制方式}\\
+	通道是一种专门负责 I/O 控制的处理机，有自己的指令系统。CPU 只需向通道发出一条 I/O 指令，通道便执行通道程序，直接控制外设与内存之间的数据传送，整个过程不需要 CPU 干预。\\
+	\textbf{优点}：CPU 效率进一步提高，可同时控制多台设备并行工作。\\
+	\textbf{缺点}：需要专门的硬件支持，成本较高。
+\end{enumerate}
+
+\tikzset{
+	ioflow/.style={scale=0.82, transform shape},
+	pbox/.style={draw, line width=0.8pt, minimum width=4.4cm, minimum height=1.0cm,
+		font=\large, text=blue!45!black},
+	pdia/.style={diamond, draw, line width=0.8pt, minimum width=2.4cm, minimum height=1.5cm,
+		aspect=2.2, inner sep=1pt, font=\large, text=blue!45!black},
+	parr/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black}
+}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0pt}
+		\centering
+		\begin{tikzpicture}[ioflow]
+			\node[pbox] (a) at (0,0)    {启动设备};
+			\node[pbox] (b) at (0,-1.9) {读设备状态};
+			\node[pdia] (c) at (0,-4.0) {就绪?};
+			\node[pbox] (d) at (0,-6.3) {传送一个数据};
+			\node[pbox] (e) at (0,-8.2) {结束};
+			\draw[parr] (a) -- (b);
+			\draw[parr] (b) -- (c);
+			\draw[parr] (c) -- node[right]{是} (d);
+			\draw[parr] (d) -- (e);
+			\draw[parr] (c.west) -- (-2.6,-4.0) -- (-2.6,-1.9) -- node[above]{否} (b.west);
+		\end{tikzpicture}
+		\caption{程序控制方式流程图}
+		\label{fig:query}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0pt}
+		\centering
+		\begin{tikzpicture}[ioflow]
+			\node[pbox] (a) at (0,0)    {启动设备};
+			\node[pbox] (b) at (0,-1.9) {CPU 执行其他程序};
+			\node[pbox] (c) at (0,-3.8) {设备就绪，发出中断请求};
+			\node[pbox] (d) at (0,-5.7) {CPU 响应，转中断服务程序};
+			\node[pbox] (e) at (0,-7.6) {传送数据};
+			\node[pbox] (f) at (0,-9.5) {返回原程序断点};
+			\draw[parr] (a) -- (b);
+			\draw[parr] (b) -- (c);
+			\draw[parr] (c) -- (d);
+			\draw[parr] (d) -- (e);
+			\draw[parr] (e) -- (f);
+		\end{tikzpicture}
+		\caption{中断控制方式流程图}
+		\label{fig:irq}
+	\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0pt}
+		\centering
+		\begin{tikzpicture}[ioflow]
+			\node[pbox] (a) at (0,0)    {CPU 初始化 DMA 控制器};
+			\node[pbox] (b) at (0,-1.9) {CPU 执行其他程序};
+			\node[pbox] (c) at (0,-3.8) {DMA 控制器直接传送数据};
+			\node[pbox] (d) at (0,-5.7) {传送结束，DMA 发中断};
+			\node[pbox] (e) at (0,-7.6) {CPU 处理，结束};
+			\draw[parr] (a) -- (b);
+			\draw[parr] (b) -- (c);
+			\draw[parr] (c) -- (d);
+			\draw[parr] (d) -- (e);
+		\end{tikzpicture}
+		\caption{直接存储器存取（DMA）控制方式流程图}
+		\label{fig:dma}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.48\textwidth}
+		\vspace{0pt}
+		\centering
+		\begin{tikzpicture}[ioflow]
+			\node[pbox] (a) at (0,0)    {CPU 发 I/O 指令，启动通道};
+			\node[pbox] (b) at (0,-1.9) {CPU 执行其他程序};
+			\node[pbox] (c) at (0,-3.8) {通道执行通道程序};
+			\node[pbox] (d) at (0,-5.7) {控制设备传送数据};
+			\node[pbox] (e) at (0,-7.6) {传送结束，通道发中断};
+			\node[pbox] (f) at (0,-9.5) {CPU 处理，结束};
+			\draw[parr] (a) -- (b);
+			\draw[parr] (b) -- (c);
+			\draw[parr] (c) -- (d);
+			\draw[parr] (d) -- (e);
+			\draw[parr] (e) -- (f);
+		\end{tikzpicture}
+		\caption{通道控制方式流程图}
+		\label{fig:channel}
+	\end{minipage}
+\end{figure}
+

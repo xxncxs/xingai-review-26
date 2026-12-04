@@ -6,7 +6,7 @@
 \author{cx}
 % \institute{}
 \date{2026/12/3}
-\version{0.1.0-alpha.2}
+\version{0.1.0-alpha.3}
 % \bioinfo{}{}
 
 \extrainfo{\textcolor{red}{\bfseries 主要根据《信息学概论重点整理》《25信息学概论仅勾重点参考》《25秋信概回忆版》三个速通群内文件、教材以及每章教学PPT整理。}}
@@ -29,6 +29,7 @@
 
 % 本文档命令
 \usepackage{array}
+\usepackage{forest}
 \newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}}
 
 \newenvironment{featlist}
@@ -52,6 +53,12 @@
 \colorlet{coverlinecolor}{customcolor}
 \usepackage{cprotect}
 
+% tikz的额外环境
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usetikzlibrary{decorations.pathreplacing}
+\definecolor{navycolor}{HTML}{1F2B6D}
+\definecolor{arrowcolor}{HTML}{F58220}
+
 \addbibresource[location=local]{reference.bib} % 参考文献，不要删除
 
 \begin{document}
@@ -65,5 +72,6 @@
 
 \input{chapters/chap1}
 \input{chapters/chap2}
+\input{chapters/chap3}
 
 \end{document}
