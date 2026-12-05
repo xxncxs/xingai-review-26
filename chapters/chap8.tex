@@ -1,0 +1,160 @@
+\chapter{计算机网络基础}
+
+\section{计算机网络}
+
+\subsection{计算机网络的概念}
+
+\textbf{计算机网络}是【\textcolor{red}{多台计算机、终端、外部设备}】【\textcolor{red}{用通信线路}】【互连起来，实现彼此通信，资源共享】 的【\textcolor{blue}{体系}】。
+
+\subsection{计算机网络的功能}
+
+\begin{enumerate}
+	\item 数据通信
+	\item 资源共享
+	\item 分布处理
+\end{enumerate}
+
+
+\subsection{计算机网络三要素}
+
+\begin{enumerate}
+	\item 至少有两台具有独立操作系统的计算机系统
+	\item 计算机之间要有通信手段将其互联
+	\item 网络协议
+\end{enumerate}
+
+\section{网络协议及其三要素}
+
+\subsection{网络协议}
+
+\textbf{网络协议}【\textbf{定义并实现}】【\textcolor{red}{网络通信}】 的【\textcolor{blue}{一组规则和参数}】， 【\textbf{控制}】【\textcolor{red}{计算机之间、因特网之间的所有的通信活动}】
+
+\subsection{三要素}
+
+\begin{enumerate}
+	\item \textbf{语法}：数据与控制的结构或格式。解决“怎么讲”的问题。
+	\item \textbf{语义}：控制信息的含义，需要做出的动作及响应。解决“讲什么”的问题。
+	\item \textbf{时序}：规定了操作的执行顺序。解决“什么时候”做以及做的“先后执行”问题。
+\end{enumerate}
+
+\section{OSI 参考模型（Open System Interconnection，OSI）和 TCP/IP 模型}
+
+\vspace{-10pt}
+
+\begin{figure}[H]
+	\centering
+	\footnotesize
+	\begin{tikzpicture}
+		\def\osisL{0.55} \def\osisR{5.10}
+		\def\tcpL{6.10}  \def\tcpR{10.60}
+		
+		% OSI 外框与横线
+		\draw[line width=0.8pt] (\osisL,0.31) rectangle (\osisR,-4.03);
+		\foreach \y in {-0.31,-0.93,-1.55,-2.17,-2.79,-3.41}
+		\draw[line width=0.8pt] (\osisL,\y) -- (\osisR,\y);
+		
+		% TCP/IP 外框与横线
+		\draw[line width=0.8pt] (\tcpL,0.31) rectangle (\tcpR,-4.03);
+		\foreach \y in {-1.55,-2.17,-2.79}
+		\draw[line width=0.8pt] (\tcpL,\y) -- (\tcpR,\y);
+		
+		% OSI 各层名称
+		\foreach \y/\t in {
+			0/{应用层 Application},
+			-0.62/{表示层 Presentation},
+			-1.24/{会话层 Session},
+			-1.86/{传输层 Transport},
+			-2.48/{网络层 Network},
+			-3.10/{数据链路层 Data Link},
+			-3.72/{物理层 Physical}}
+		\node[anchor=west, font=\footnotesize] at (0.70,\y) {\t};
+		
+		% OSI 层号
+		\foreach \y/\n in {0/7,-0.62/6,-1.24/5,-1.86/4,-2.48/3,-3.10/2,-3.72/1}
+		\node[anchor=east, font=\footnotesize, text=black!80] at (0.48,\y) {\n};
+		
+		% 左侧各层功能
+		\foreach \y/\t in {
+			0/{处理网络应用},
+			-0.62/{数据表示},
+			-1.24/{主机间通信},
+			-1.86/{端到端的连接},
+			-2.48/{寻址和最短路径},
+			-3.10/{介质访问(接入)},
+			-3.72/{二进制传输}}
+		\node[anchor=east, font=\footnotesize] at (0.05,\y) {\t};
+		
+		% 高层 / 低层
+		\node[anchor=west, font=\footnotesize, text=black!80] at (5.14,0.0) {高层};
+		\node[anchor=west, font=\footnotesize, text=black!80] at (5.14,-3.72) {低层};
+		
+		% TCP/IP 四层
+		\node[anchor=west, font=\footnotesize, text width=4.1cm, align=left]
+		at (6.20,-0.62) {应用层（HTTP，Telnet，\\ SMTP，FTP，DNS 等协议）};
+		\node[anchor=west, font=\footnotesize]
+		at (6.20,-1.86) {传输层（TCP，UDP 协议）};
+		\node[anchor=west, font=\footnotesize]
+		at (6.20,-2.48) {网络互连层（IP 协议）};
+		\node[anchor=west, font=\footnotesize, text width=4.2cm, align=left]
+		at (6.20,-3.30) {网络接口层（以太网，令牌环，帧中继，X.25 等协议）};
+		
+		% TCP/IP 层号
+		\foreach \y/\n in {-0.62/4,-1.86/3,-2.48/2,-3.41/1}
+		\node[anchor=west, font=\footnotesize, text=black!80] at (10.72,\y) {\n};
+		
+		% 表头
+		\node[font=\footnotesize\bfseries] at (-1.25,0.78) {各层功能};
+		\node[font=\footnotesize\bfseries] at (2.82,0.78) {OSI 参考模型};
+		\node[font=\footnotesize\bfseries] at (8.35,0.78) {TCP/IP 模型};
+	\end{tikzpicture}
+	\vspace{10pt}
+	\caption{OSI 参考模型与 TCP/IP 模型的对应关系}
+\end{figure}
+
+\section{局域网和典型的拓扑结构}
+
+\subsection{局域网的概念}
+
+\textbf{局域网}是：将【\textcolor{red}{多台计算机}】【\textcolor{red}{通过传输媒体}】【\textbf{连接起来}】的【\textcolor{blue}{通信网络}】。【\textcolor{red}{通过功能完善的网络软件}】，【实现计算机\textbf{之间}的\textbf{相互通信}和\textbf{资源共享}】
+
+\subsection{典型拓扑结构}
+
+见7.4.2
+
+\section{介质访问控制方法}
+
+以太方法、令牌方法、 FDDE 方法、异步传输模式方法
+
+\section{IP地址}
+
+IPv4 共 32 位，采用点分十进制表示。共分为 A～E 类，常用的为 A、B、C 类。
+
+\begin{center}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.2}
+	\begin{tabular}{@{}l c c m{2.3cm} c m{2.5cm} m{2.8cm}@{}}
+		\toprule
+		\textbf{地址类型} & \textbf{特征值} & \textbf{网络号位数} & \textbf{可包容网络数} & \textbf{主机号位数} & \textbf{可包容主机数} & \textbf{地址范围} \\
+		\midrule
+		A 类 & 0   & 7 位  & \shortstack[l]{$2^7-2$\\ $=126$ 个}      & 24 位
+		& \shortstack[l]{$2^{24}-2$\\ $=1\,677\,214$ 个} & \shortstack[l]{0.0.0.0～\\ \textbf{126}.255.255.255} \\
+		\addlinespace[7pt]
+		B 类 & 10  & 14 位 & \shortstack[l]{$2^{14}$\\ $=16\,384$ 个}   & 16 位
+		& \shortstack[l]{$2^{16}-2$\\ $=65\,534$ 个}     & \shortstack[l]{\textbf{128}.0.0.0～\\ \textbf{191}.255.255.255} \\
+		\addlinespace[7pt]
+		C 类 & 110 & 21 位 & \shortstack[l]{$2^{21}$\\ $=2\,097\,152$ 个}& 8 位
+		& \shortstack[l]{$2^{8}-2$\\ $=254$ 个}          & \shortstack[l]{\textbf{192}.0.0.0～\\ \textbf{223}.255.255.255} \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+注：D 类地址的特征位是 1110（224-239），E 类地址的特征位是 11110（240-255）。
+
+\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 重要补充}]
+	\textbf{127.X.X.X} 为环回网络（从网络层绕回传输层）。
+	
+	\vspace{4pt}
+	A 类：适合超大型网络，如巨型跨国公司\\
+	B 类：适合中型网络，如大企业、政府\\
+	C 类：适合小型网络，如中小型企业、家庭网络
+\end{tcolorbox}
