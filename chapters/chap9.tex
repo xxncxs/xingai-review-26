@@ -1,0 +1,472 @@
+\chapter{自动化技术基础}
+
+\section{自动控制的几个概念}
+
+\begin{enumerate}
+	\item \textbf{控制系统}：按一定的控制规律产生作用，使受控客体达到所要求的性能或实现预定目标的系统。
+	\item \textbf{控制对象}：控制系统要进行控制的受控客体。
+	\item \textbf{被控量}：控制对象要实现的量。
+\end{enumerate}
+
+\section{开环控制系统}
+
+\subsection{概念}
+
+控制装置与被控对象之间只有\textbf{顺向作用}，而没有反向联系的控制过程。
+
+即系统输出量\textbf{不对}系统的控制作用发生影响。
+
+\subsection{图示}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		bx/.style={draw, line width=0.8pt, minimum width=2.2cm, minimum height=1.0cm,
+			inner sep=3pt, font=\small},
+		ar/.style={-{Stealth[length=2.5mm]}, line width=0.9pt},
+		lb/.style={font=\small}
+		]
+		\node[bx] (ctl) at (0,0) {控制器};
+		\node[bx, minimum width=2.6cm] (obj) at (3.6,0) {对象或过程};
+		
+		\draw[ar] (-2.6,0) -- (ctl.west);
+		\node[lb] at (-1.85,0.42) {输入量};
+		\draw[ar] (ctl.east) -- (obj.west);
+		\draw[ar] (obj.east) -- (6.6,0);
+		\node[lb] at (5.75,0.42) {输出量};
+	\end{tikzpicture}
+	\caption{开环控制系统}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		lw/.style={line width=0.7pt},
+		ar/.style={-{Stealth[length=2.2mm]}, line width=0.7pt},
+		lb/.style={font=\small}
+		]
+		% ===== 进水管 =====
+		\draw[lw] (0,3.20) -- (3.0,3.20);
+		\draw[lw] (0,2.80) -- (3.0,2.80);
+		\draw[ar] (0.30,3.00) -- (0.95,3.00);
+		\node[lb] at (1.55,3.58) {进水管};
+		
+		% ===== 进水阀 =====
+		\draw[lw] (3.0,3.42) -- (3.5,3.00) -- (3.0,2.58) -- cycle;
+		\draw[lw] (4.0,3.42) -- (3.5,3.00) -- (4.0,2.58) -- cycle;
+		\draw[lw] (3.5,3.42) -- (3.5,3.86);
+		\draw[lw] (3.24,3.86) -- (3.76,3.86);
+		\node[lb] at (3.5,4.16) {进水阀};
+		
+		% ===== 阀后管道（右转下弯）=====
+		\draw[lw] (4.0,3.20) -- (5.0,3.20) -- (5.0,2.15);
+		\draw[lw] (4.0,2.80) -- (4.6,2.80) -- (4.6,2.15);
+		
+		% ===== 落水 =====
+		\draw[dashed, line width=0.6pt] (4.68,2.05) -- (4.30,1.62);
+		\draw[dashed, line width=0.6pt] (4.80,2.05) -- (4.80,1.55);
+		\draw[dashed, line width=0.6pt] (4.92,2.05) -- (5.32,1.62);
+		
+		% ===== 进水流量 Q =====
+		\draw[ar] (5.55,2.85) -- (5.55,2.00);
+		\node[lb] at (5.80,2.42) {$Q$};
+		
+		% ===== 水箱 =====
+		\draw[lw] (4.20,2.00) -- (4.20,-1.90);
+		\draw[lw] (7.60,2.00) -- (7.60,-1.90);
+		\draw[lw] (4.20,-1.90) -- (7.60,-1.90);
+		\draw[lw] (4.20,0.60) -- (7.60,0.60);
+		
+		% ===== 水位 H =====
+		\draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, line width=0.7pt]
+		(4.02,0.60) -- (4.02,-1.90);
+		\node[lb] at (3.72,-0.65) {$H$};
+		
+		% ===== 水箱标注 =====
+		\node[lb] at (6.2,-0.445) {水箱};
+		\draw[lw] (6.20,-0.73) -- (5.30,-1.90);%(5.05,-1.55);
+		
+		% ===== 出水管 =====
+		\draw[lw] (7.60,-1.25) -- (8.60,-1.25);
+		\draw[lw] (7.60,-1.65) -- (8.60,-1.65);
+		
+		% ===== 出水阀 =====
+		\draw[lw] (8.60,-1.03) -- (9.05,-1.45) -- (8.60,-1.87) -- cycle;
+		\draw[lw] (9.50,-1.03) -- (9.05,-1.45) -- (9.50,-1.87) -- cycle;
+		\draw[lw] (9.05,-1.03) -- (9.05,-0.60);
+		\draw[lw] (8.80,-0.60) -- (9.30,-0.60);
+		\node[lb] at (9.05,-0.30) {出水阀};
+		
+		% ===== 阀后管道 =====
+		\draw[lw] (9.50,-1.25) -- (10.80,-1.25);
+		\draw[lw] (9.50,-1.65) -- (10.80,-1.65);
+		\draw[ar] (10.05,-1.45) -- (10.80,-1.45);
+		\node[lb] at (10.55,-0.98) {$Q_c$};
+		\node[lb] at (7.95,-2.10) {出水管};
+		
+		% ===== 引线：控制装置（施控者）=====
+		\draw[lw] (3.76,3.86) -- (4.70,3.86) -- (5.60,3.32) -- (9.90,3.32);
+		\node[lb, anchor=west] at (6.30,3.60) {控制装置（施控者）};
+		
+		% ===== 引线：控制对象（受控者）=====
+		\draw[lw] (1.15,-2.72) -- (4.60,-2.72) -- (5.30,-1.90);
+		\node[lb, anchor=west] at (0.90,-2.45) {控制对象（受控者）};
+	\end{tikzpicture}
+	\caption{水箱水位系统（开环系统）结构示意图}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		bx/.style={draw, line width=0.8pt, minimum width=2.0cm, minimum height=1.1cm,
+			inner sep=3pt, font=\small},
+		ar/.style={-{Stealth[length=2.5mm]}, line width=0.9pt},
+		lb/.style={font=\small}
+		]
+		\node[bx] (valve) at (-1.4,0) {进水阀};
+		\node[bx] (tank)  at (3.0,0)  {水箱};
+		
+		\draw[ar] (-4.6,0) -- (valve.west);
+		\draw[ar] (valve.east) -- (tank.west);
+		\draw[ar] (tank.east) -- (6.4,0);
+		
+		\node[lb] at (-3.70,0.42) {希望水位高度};
+		\node[lb] at (-3.70,-0.45) {$H$};
+		
+		\node[lb] at (0.80,0.40) {控制作用};
+		
+		\node[lb] at (5.25,0.42) {实际水位高度};
+		\node[lb] at (5.25,-0.45) {$H^{*}$};
+		
+		\node[lb] at (-1.4,0.98) {控制装置};
+		\node[lb] at (3.0,0.98)  {控制对象};
+	\end{tikzpicture}
+	\caption{水箱水位系统（开环系统）示意图}
+\end{figure}
+
+保持水面高度 H 为期望的水面高度 H*，只有进水量 Q 等于出水量 QC才有可能。出水量 QC增大，水面高度 H 就会下降。施控者(进水阀)并不知道水面 H 的下降，它还是按原进水量 Q 供水，结果当然是无法使 H＝H*保持不变。
+
+\section{闭环控制系统（负反馈控制系统）}
+
+\subsection{概念}
+
+控制器与被控对象之间，存在着正向作用和反馈作用，即系统的输出信号对控制量有直接的影响。
+
+该控制系统的\textbf{实质}是：利用【\textbf{偏差来消除或基本消除偏差}】，即哲学中的“自我否定”。
+
+\vspace{10pt}
+
+\begin{enumerate}
+	\item \textbf{反馈}：把检测出来的输出量送回输入端，并与输入信号相比较的过程。
+	\item \textbf{负反馈}：反馈信号与给定输入信号是相减的。
+	\item \textbf{正反馈}：反馈信号与给定输入信号是相加的。
+	\item \textbf{反馈控制（闭环控制）}：采用负反馈并利用偏差进行控制的过程，整个控制过程是闭合的。
+\end{enumerate}
+
+\subsection{图示}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		>=Stealth, line width=0.9pt, font=\small,
+		block/.style={draw, minimum height=0.65cm, align=center}
+		]
+		\node[block, minimum width=1.8cm] (C) at (2.30,0)  {控制器};
+		\node[block, minimum width=2.8cm] (P) at (6.00,0)  {对象或过程};
+		\node[block, minimum width=2.2cm] (M) at (4.90,-1.9){测试元件};
+		
+		\draw[->] (-0.40,0) -- (C.west);
+		\node at (0.50,0.40) {输入量};
+		
+		\draw[->] (C.east) -- (P.west);
+		
+		\draw[->] (P.east) -- (8.90,0);
+		\node at (8.10,0.40) {输出量};
+		
+		\draw (7.60,0) -- (7.60,-1.9);
+		\draw[->] (7.60,-1.9) -- (M.east);
+		
+		\draw (M.west) -- (2.30,-1.9);
+		\draw[->] (2.30,-1.9) -- (C.south);
+	\end{tikzpicture}
+	\caption{闭环控制系统}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		lw/.style={line width=0.7pt},
+		ar/.style={-{Stealth[length=2.2mm]}, line width=0.7pt},
+		lb/.style={font=\small}
+		]
+		% ===== 进水管 =====
+		\draw[lw] (0,3.20) -- (3.0,3.20);
+		\draw[lw] (0,2.80) -- (3.0,2.80);
+		\draw[ar] (0.30,3.00) -- (0.95,3.00);
+		\node[lb] at (1.55,3.58) {进水管};
+		
+		 % ===== 进水阀 =====
+		\draw[lw] (3.0,3.42) -- (3.5,3.00) -- (3.0,2.58) -- cycle;
+		\draw[lw] (4.0,3.42) -- (3.5,3.00) -- (4.0,2.58) -- cycle;
+		\draw[lw] (3.5,3.42) -- (3.5,3.86);
+		\draw[lw] (3.24,3.86) -- (3.76,3.86);
+		\node[lb, anchor=east] at (4.8,3.60) {进水阀};   % ← 移到左侧
+		
+		% ===== 阀后管道（右转下弯）=====
+		\draw[lw] (4.0,3.20) -- (5.0,3.20) -- (5.0,2.15);
+		\draw[lw] (4.0,2.80) -- (4.6,2.80) -- (4.6,2.15);
+		
+		% ===== 落水 =====
+		\draw[dashed, line width=0.6pt] (4.68,2.05) -- (4.30,1.62);
+		\draw[dashed, line width=0.6pt] (4.80,2.05) -- (4.80,1.55);
+		\draw[dashed, line width=0.6pt] (4.92,2.05) -- (5.32,1.62);
+		
+		% ===== 进水流量 Q =====
+		\draw[ar] (5.55,2.85) -- (5.55,2.00);
+		\node[lb] at (5.80,2.42) {$Q$};
+		
+		% ===== 水箱 =====
+		\draw[lw] (4.20,2.00) -- (4.20,-1.90);
+		\draw[lw] (7.60,2.00) -- (7.60,-1.90);
+		\draw[lw] (4.20,-1.90) -- (7.60,-1.90);
+		\draw[lw] (4.20,0.60) -- (7.60,0.60);
+		
+		% ===== 水位 H =====
+		\draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, line width=0.7pt]
+		(4.02,0.60) -- (4.02,-1.90);
+		\node[lb] at (3.72,-0.65) {$H$};
+		
+		% ===== 水箱标注 =====
+		\node[lb] at (6.2,-0.445) {水箱};
+		\draw[lw] (6.20,-0.73) -- (5.30,-1.90);%(5.05,-1.55);
+		
+		% ===== 出水管 =====
+		\draw[lw] (7.60,-1.25) -- (8.60,-1.25);
+		\draw[lw] (7.60,-1.65) -- (8.60,-1.65);
+		
+		% ===== 出水阀 =====
+		\draw[lw] (8.60,-1.03) -- (9.05,-1.45) -- (8.60,-1.87) -- cycle;
+		\draw[lw] (9.50,-1.03) -- (9.05,-1.45) -- (9.50,-1.87) -- cycle;
+		\draw[lw] (9.05,-1.03) -- (9.05,-0.60);
+		\draw[lw] (8.80,-0.60) -- (9.30,-0.60);
+		\node[lb] at (9.05,-0.30) {出水阀};
+		
+		% ===== 阀后管道 =====
+		\draw[lw] (9.50,-1.25) -- (10.80,-1.25);
+		\draw[lw] (9.50,-1.65) -- (10.80,-1.65);
+		\draw[ar] (10.05,-1.45) -- (10.80,-1.45);
+		\node[lb] at (10.55,-0.98) {$Q_c$};
+		\node[lb] at (7.95,-2.10) {出水管};
+		
+		% ===== 引线：控制装置（施控者）=====
+		\draw[lw] (3.76,3.86) -- (4.70,3.86) -- (5.60,3.32) -- (9.90,3.32);
+		\node[lb, anchor=west] at (6.30,3.60) {控制装置（施控者）};
+		
+		% ===== 引线：控制对象（受控者）=====
+		\draw[lw] (1.15,-2.72) -- (4.60,-2.72) -- (5.30,-1.90);
+		\node[lb, anchor=west] at (0.90,-2.45) {控制对象（受控者）};
+		
+		% ===== 人 =====
+		\draw[lw] (2.84,4.66) circle (0.21);
+		\draw[lw] (2.84,4.45) -- (2.84,3.76);
+		\draw[lw] (2.84,4.22) -- (3.24,3.86);
+		\draw[lw] (2.84,3.76) -- (2.68,3.50);
+		\draw[lw] (2.84,3.76) -- (3.00,3.50);
+		\node[lb, anchor=west] at (3.2,4.62) {人};
+	\end{tikzpicture}
+	\caption{水箱水位系统（闭环系统）结构示意图}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\scalebox{0.93}{%
+		\begin{tikzpicture}[
+			>=Stealth, line width=0.9pt, font=\small,
+			block/.style={draw, minimum height=0.65cm, align=center}
+			]
+			\draw[dashed] (0.25,2.05) rectangle (4.70,-2.05);
+			\node[anchor=west] at (0.40,2.30) {控制装置};
+			\node[anchor=west] at (0.40,-1.80) {人};
+			
+			\node[block, minimum width=1.3cm] (brain) at (1.30,0.65) {大脑};
+			\node[block, minimum width=1.7cm] (hand)  at (3.45,0.65) {肌肉、手};
+			\node[block, minimum width=1.5cm] (valve) at (5.75,0.65) {进水阀};
+			\node[block, minimum width=1.7cm] (tank)  at (8.85,0.65) {水箱};
+			\node[block, minimum width=1.3cm] (eye)   at (3.45,-1.25){眼睛};
+			
+			\node at (1.30,1.22) {比较};
+			\node at (8.85,1.45) {控制对象};
+			\node at (3.45,-1.72) {测量};
+			
+			\draw[decorate, decoration={brace, amplitude=4pt}]
+			(3.45,1.15) -- (5.75,1.15);
+			\node at (4.60,1.55) {执行};
+			
+			\draw[->] (-1.90,0.65) -- (brain.west);
+			\node at (-0.80,1.05) {希望水位高度};
+			\node at (-0.80,0.12) {$H$};
+			
+			\draw[->] (brain.east) -- (hand.west);
+			\draw[->] (hand.east) -- (valve.west);
+			\draw[->] (valve.east) -- (tank.west);
+			\node at (7.25,1.05) {控制作用};
+			
+			\draw[->] (tank.east) -- (11.70,0.65);
+			\node at (11.00,1.05) {实际水位高度};
+			\node at (11.00,0.12) {$H^{*}$};
+			
+			\draw (10.30,0.65) -- (10.30,-1.25);
+			\draw[->] (10.30,-1.25) -- (eye.east);
+			\node at (9.10,-0.92) {反馈};
+			
+			\draw (eye.west) -- (1.30,-1.25);
+			\draw[->] (1.30,-1.25) -- (brain.south);
+	\end{tikzpicture}}
+	\caption{水箱水位系统（闭环系统）功能框图}
+\end{figure}
+
+在人工控制系统中，通过人，将输出量 H 的大小用来改变阀门的开度，即输出信息对系统的控制作用有直接影响。
+
+\section{反馈控制系统}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		line width=0.9pt,
+		>={Stealth},
+		font=\small,
+		block/.style={draw, line width=0.9pt, minimum height=0.95cm, align=center}
+		]
+		% ===== 框 =====
+		\node[block, minimum width=1.95cm] (ctl) at (3.70,0) {控制器};
+		\node[block, minimum width=1.75cm] (act) at (6.30,0) {执行器};
+		\node[block, minimum width=1.85cm] (obj) at (9.75,0) {控制对象};
+		\node[block, minimum width=1.65cm] (sen) at (6.30,-1.60) {检测装置};
+		
+		% ===== 比较环节 =====
+		\draw[line width=0.9pt] (2.00,0) circle (0.16);
+		\node[font=\small] at (2.16,-0.36) {$-$};
+		
+		% ===== 正向通路 =====
+		\draw[->] (0.10,0) -- (1.84,0);
+		\node at (0.72,0.35) {输入量};
+		\node at (0.72,-0.40) {$R(t)$};
+		
+		\draw[->] (2.16,0) -- (ctl.west);
+		\node at (2.3,0.35) {误差};
+		
+		\draw[->] (ctl.east) -- (act.west);
+		\draw[->] (act.east) -- (obj.west);
+		\node at (7.92,0.35) {控制作用};
+		
+		\draw[->] (obj.east) -- (12.55,0);
+		\node at (11.60,0.35) {输出量};
+		\node at (11.60,-0.40) {$C(t)$};
+		
+		% ===== 反馈通路 =====
+		\draw[->] (12.15,0) -- (12.15,-1.60) -- (sen.east);
+		\draw[->] (sen.west) -- (1.90,-1.60) -- (1.90,-0.13);
+		\node at (3.70,-1.25) {反馈量};
+		
+		% ===== 虚线框 =====
+		\draw[dashed, line width=0.7pt] (1.45,0.78) rectangle (8.00,-2.45);
+		\node[anchor=west] at (1.55,-2.20) {控制装置};
+	\end{tikzpicture}
+	\caption{反馈控制系统}
+\end{figure}
+
+\begin{center}
+	\footnotesize
+	\renewcommand{\arraystretch}{1.45}
+	\begin{tabular}{@{}l m{2.9cm} m{3.2cm} m{1.9cm} m{2.2cm}@{}}
+		\toprule
+		\textbf{部件} & \textbf{输入} & \textbf{核心动作} & \textbf{输出} & \textbf{机器人实例} \\
+		\midrule
+		\textbf{控制器} & 偏差（误差）：\newline 输入量 $-$ 反馈量 & 按误差算出控制规律 &
+		控制信号 & 控制程序 \\
+		\addlinespace[4pt]
+		\textbf{执行器} & 控制器的指令 & 提供能量，按控制规律动作 &
+		控制作用 & 机器手 \\
+		\addlinespace[4pt]
+		\textbf{控制对象} & 执行器给出的控制作用 & 被控制的过程本身 &
+		被控制量 & 被控机构 \\
+		\addlinespace[4pt]
+		\textbf{检测装置} & 被控制量 & 测量并转换成与输入量同性质的物理量 &
+		反馈量 & 视觉系统 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+	\vspace{0pt}
+	\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 控制器}, equal height group=r1]
+		\textbf{输入}：偏差（误差）$=$ 输入量 $-$ 反馈量\\
+		\textbf{动作}：按误差算出控制规律\\
+		\textbf{输出}：控制信号\\[2pt]
+		例：机器人的控制程序
+	\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+	\vspace{0pt}
+	\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 执行器}, equal height group=r1]
+		\textbf{输入}：控制器的指令\\
+		\textbf{动作}：提供能量，按控制规律动作\\
+		\textbf{输出}：控制作用\\[2pt]
+		例：机器人的机器手
+	\end{tcolorbox}
+\end{minipage}
+
+\vspace{16pt}
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+	\vspace{0pt}
+	\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 控制对象}, equal height group=r2]
+		\textbf{输入}：执行器给出的控制作用\\
+		\textbf{动作}：被控的过程本身\\
+		\textbf{输出}：被控制量\\[2pt]
+		例：被控的机构
+	\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+	\vspace{0pt}
+	\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 检测装置}, equal height group=r2]
+		\textbf{输入}：被控制量\\
+		\textbf{动作}：测量并转换成与输入同性质的量\\
+		\textbf{输出}：反馈量\\[2pt]
+		例：机器人的视觉系统
+	\end{tcolorbox}
+\end{minipage}
+
+\section{开环控制系统与闭环控制系统的区别}
+
+\begin{enumerate}
+	\item \textbf{开环控制系统}
+	
+	顺向作用，没有反向的联系，没有修正偏差的能力，抗扰动性较差。结构简单、调整方便、成本低。在精度要求不高或扰动影响较小的情况下，这种控制方式有一定的实用价值。
+	
+	\item \textbf{闭环控制系统}
+	
+	为偏差控制，可以抑制内、外扰动对被控制量产生的影响。精度高、结构复杂。
+\end{enumerate}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.35}
+	\begin{tabular}{@{}l m{4.0cm} m{4.0cm}@{}}
+		\toprule
+		\textbf{对比项} & \textbf{开环控制系统} & \textbf{闭环控制系统} \\
+		\midrule
+		\textbf{联系方向} & 只有顺向作用 & 顺向作用 $+$ 反向反馈 \\
+		\addlinespace[3pt]
+		\textbf{纠偏能力} & 没有 & 有，按偏差修正 \\
+		\addlinespace[3pt]
+		\textbf{抗扰动性} & 较差 & 能抑制内、外扰动 \\
+		\addlinespace[3pt]
+		\textbf{控制精度} & 低 & 高 \\
+		\addlinespace[3pt]
+		\textbf{结构成本} & 结构简单、调整方便、成本低 & 结构复杂、成本高 \\
+		\addlinespace[3pt]
+		\textbf{适用场合} & 精度要求不高、扰动影响较小 & 精度要求高、扰动影响较大 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
