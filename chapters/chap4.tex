@@ -1,5 +1,13 @@
 \chapter{计算机软件}
 
+\section{计算机软件发展的三个阶段}
+
+\textbf{第一阶段（1949—1959）}：早期专业服务公司，这些公司专门为一些客户订做大型软件项目。
+
+\textbf{第二阶段（1956—1981）}：独立软件产品的出现。
+
+\textbf{第三阶段（1981—至今）}：软件公司从热衷于为企业提供解决方案，推至服务大众市场。
+
 \section{软件的概念与特点}
 
 \subsection{软件的概念}
@@ -12,65 +20,49 @@
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{figure/4.1.1.pdf}
+	\includegraphics[width=0.7\textwidth]{figure/4.1.1.pdf}
 	\caption{软件的特点}
 	\label{fig:软件的特点}
 \end{figure}
 
 \section{软件的分类}
 
-\subsection{按功能分}
-
 \begin{enumerate}
-	\item \textbf{应用软件}：专门用于帮助最终用户解决各种具体应用问题的软件。
-	\item \textbf{系统软件}：不是为了解决某种具体应用，而是为了方便用户使用计算机，使计算机有效、安全、可靠地运行，给应用软件的开发与运行提供支持。
+	\item \textbf{按功能分}\\	
+	应用软件，系统软件	
+	\item \textbf{按软件产权性质分}\\	
+	商业软件（花钱）、共享软件（免费试用后收费）、自由软件（完全免费）。
 \end{enumerate}
-
-\subsection{按软件产权性质分}
-
-商业软件（花钱）、共享软件（免费试用后收费）、自由软件（完全免费）。
 
 \subsection{系统软件}
 
 \subsubsection{系统软件的概念}
 
-系统软件是支持计算机用户能方便使用和管理计算机系统（软件、硬件）的软件。
+系统软件是支持计算机用户能方便使用和管理计算机系统（软件、硬件）的软件，是专门用于帮助最终用户解决各种具体应用问题的软件。
 
 \subsubsection{系统软件的分类}
 
 \begin{enumerate}
-	\item 操作系统（Operating System，OS）\\
+	\item \textbf{操作系统}（Operating System，OS）\\
 	直接运行在“裸机”上的最基本的系统软件，任何其他的软件都必须在操作系统支持下才能运行。
-	\item 语言处理程序\\
-	起翻译作用的翻译程序，能将汇编语言和高级语言编制的程序翻译成等价的机器语言程序。\\
-	汇编程序、编译程序、解释程序
-	\item 数据库管理系统（Database Management System，DBMS）
-	\item 实用工具程序\\
-	一类对软件开发特别有用的工具程序，可以用来帮助对其他程序进行开发、修复或者优化性能等。\\
-	调试程序、监控程序、链接程序等。
+	\item \textbf{语言处理程序}\\
+	起翻译作用的翻译程序，能将汇编语言和高级语言编制的程序翻译成等价的机器语言程序。
+	\item \textbf{数据库管理系统}（Database Management System，DBMS）
+	\item \textbf{实用工具程序}\\
+	一类对软件开发特别有用的工具程序，可以用来帮助对其他程序进行开发、修复或者优化性能等。
 \end{enumerate}
 
 \subsection{应用软件}
 
 \subsubsection{应用软件的概念}
 
-应用软件是为解决计算机各类应用问题而编制的程序集合，具有很强的实用性 。
+应用软件是为解决计算机各类应用问题而编制的程序集合，具有很强的实用性 ，不是为了解决某种具体应用，而是为了方便用户使用计算机，使计算机有效、安全、可靠地运行，给应用软件的开发与运行提供支持。
 
 \subsubsection{应用软件的分类}
 
-\begin{enumerate}[label=\arabic*）, listparindent=2em, itemsep=6pt]
-	\item \textbf{通用应用软件}：应用于许多行业和部门的应用软件。
-	
-	\begin{tabular}{@{}lll@{}}
-		\textbf{例} & 办公软件包（文字处理、电子表格） & 图形图像处理软件\\
-		& 动画制作软件 & 网络服务软件\\
-		& 媒体播放软件 & 压缩和解压缩软件\\
-		& 防病毒软件 \qquad \qquad 学习软件 & 娱乐软件\\
-	\end{tabular}
-	
+\begin{enumerate}
+	\item \textbf{通用应用软件}：应用于许多行业和部门的应用软件。	
 	\item \textbf{定制应用软件}：针对具体实际问题开发的应用软件，完全按照用户的特定需要而专门开发。
-	
-	\textbf{例}\quad 订票系统\qquad 银行业务\qquad 教务系统
 \end{enumerate}
 
 \subsubsection{系统软件和应用软件的关系}
@@ -124,4 +116,87 @@
 	\end{tikzpicture}
 	\caption{系统软件与应用软件的关系}
 	\label{fig:系统软件与应用软件的关系}
+\end{figure}
+
+\section{程序设计语言与语言处理程序}
+
+\subsection{程序设计语言}
+
+\begin{table}[H]
+	\centering
+	\small
+	\renewcommand{\arraystretch}{1.4}
+	\begin{tabular}{>{\bfseries}p{0.18\linewidth}p{0.72\linewidth}}
+		\toprule
+		语言类型 & 主要特点 \\
+		\midrule
+		机器语言 & 以二进制形式表示指令，计算机可直接识别与执行。 \\
+		汇编语言 & 用助记符表示二进制指令，具有一定可读性。 \\
+		高级语言 & 面向用户，接近人类语言，便于进行编程。 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\noindent
+\textbf{说明：}非机器语言（如汇编语言、高级语言）都需要转化为机器语言，才能被计算机执行。
+
+\subsection{语言处理程序}
+
+起翻译作用的程序，将汇编语言和高级语言编制的程序翻译成等价的机器语言程序。
+
+\begin{center}
+	\small
+	\renewcommand{\arraystretch}{1.0}
+	\begin{tabular}{@{}l m{6.5cm} m{5.5cm}@{}}
+		\toprule
+		\textbf{类型} & \textbf{处理方法} & \textbf{特点} \\
+		\midrule
+		\textbf{汇编程序} & 对汇编语句逐条翻译成机器语言 & —— \\
+		\addlinespace[4pt]
+		\textbf{编译程序} & 对源程序扫描一遍或多遍，生成高效运行的目标程序，再由计算机执行
+		& 类似“笔译”，效率高，实现复杂 \\
+		\addlinespace[4pt]
+		\textbf{解释程序} & 对源程序逐行扫描，逐行翻译，逐行执行
+		& 类似“口译”，结构简单、易于实现，效率较低 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\vspace{-7pt}
+
+\section{软件生命周期的定义和阶段}
+
+\vspace{-20pt}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		line width=0.8pt, >={Stealth},
+		seg/.style={draw, line width=0.8pt, rounded corners=2pt, minimum width=1.75cm,
+			minimum height=0.72cm, font=\small, align=center, fill=white},
+		ar/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=black!65}
+		]
+		\node[font=\small\bfseries, align=center] at (0,0) {软件\\生命周期};
+		
+		\node[seg, fill=orange!20] (p1) at (90:2.9)    {问题定义};
+		\node[seg, fill=orange!20] (p2) at (38.6:2.9)  {可行性分析};
+		\node[seg, fill=blue!15]   (p3) at (-12.9:2.9) {需求分析};
+		\node[seg, fill=blue!15]   (p4) at (-64.3:2.9) {软件设计};
+		\node[seg, fill=blue!15]   (p5) at (-115.7:2.9){编码};
+		\node[seg, fill=blue!15]   (p6) at (-167.1:2.9){测试};
+		\node[seg, fill=green!18]  (p7) at (141.4:2.9) {软件维护};
+		
+		\draw[ar] (p1) to[bend left=16] (p2);
+		\draw[ar] (p2) to[bend left=16] (p3);
+		\draw[ar] (p3) to[bend left=16] (p4);
+		\draw[ar] (p4) to[bend left=16] (p5);
+		\draw[ar] (p5) to[bend left=16] (p6);
+		\draw[ar] (p6) to[bend left=16] (p7);
+		\draw[ar] (p7) to[bend left=16] (p1);
+		
+		\node[font=\footnotesize, text=orange!70!black] at (64:4.02)   {计划时期};
+		\node[font=\footnotesize, text=blue!60!black]   at (-135:4.15) {开发时期};
+		\node[font=\footnotesize, text=green!45!black]  at (116:4.02)  {运行时期};
+	\end{tikzpicture}
+	\caption{软件生命周期}
 \end{figure}

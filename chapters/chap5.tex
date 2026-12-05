@@ -6,7 +6,7 @@
 
 是【计算机硬件】与【其他软件】 /【用户】与【计算机】的\textcolor{red}{接口}。
 
-\section{操作系统的功能}
+\section{操作系统的功能与结构}
 
 \begin{figure}[H]
 	\centering
@@ -15,25 +15,23 @@
 	\label{fig:操作系统的功能}
 \end{figure}
 
-\section{操作系统结构}
-
 模块组合结构、层次结构、虚拟机结构、微内核结构
 
 \section{操作系统的基本类型}
 
 \begin{enumerate}
-	\item 批处理操作系统\\
+	\item \textbf{批处理操作系统}：
 	采用批处理方式处理作业，将一批作业有序的排在一起形成一个工作流，计算机系统自
 	动地、顺序地执行作业流。
-	\item 分时操作系统\\
+	\item \textbf{分时操作系统}：
 	允许多个用户通过终端同时联机使用主机。\\
 	\textbf{宏观上}：同时为多个用户服务。\\
 	\textbf{微观上}：轮流为多个用户服务（时间片轮转）
-	\item 分布式操作系统\\
+	\item \textbf{分布式操作系统}：
 	负责全系统的资源分配和调度，为用户提供统一的操作界面。
-	\item 实时操作系统
-	\item 网络操作系统
-	\item 嵌入式操作系统
+	\item \textbf{实时操作系统}
+	\item \textbf{网络操作系统}
+	\item \textbf{嵌入式操作系统}
 \end{enumerate}
 
 \section{程序、进程、线程}
@@ -66,15 +64,16 @@
 \end{center}
 
 \begin{center}
-	\renewcommand{\arraystretch}{1.5}
+	\small
+	\renewcommand{\arraystretch}{1.2}
 	\begin{tabular}{@{}lll@{}}
 		\toprule[1pt]
 		& \textbf{程序} & \textbf{进程} \\
 		\midrule[0.6pt]
-		状态 & 静态 & 动态 \\
-		存在 & 长期保存，可脱离机器 & 暂时，运行结束即消亡 \\
-		并发 & 无 & 有，会竞争资源 \\
-		对应 & 1 个程序 $\to$ 多进程 & 1 进程可含多程序 \\
+		\textbf{状态} & 静态 & 动态 \\
+		\textbf{存在} & 长期保存，可脱离机器 & 暂时，运行结束即消亡 \\
+		\textbf{并发} & 无 & 有，会竞争资源 \\
+		\textbf{对应} & 1 个程序 $\to$ 多进程 & 1 进程可含多程序 \\
 		\bottomrule[1pt]
 	\end{tabular}
 \end{center}

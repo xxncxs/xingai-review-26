@@ -2,11 +2,53 @@
 
 \section{计算机基本工作原理}
 
+\subsection{计算机的基本工作原理：以中央处理器 CPU 为主的体系结构}
+
+\begin{enumerate}
+	\item 程序与数据在计算机中均按二进制存储。
+	\item 程序和数据的处理是在内存中执行。
+	\item 在 CPU 的控制下，自动从存储器中取出指令并执行，完成各种工作。
+	\item 指令处理方式按逻辑顺序一条条指令地处理：
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		line width=0.8pt, >={Stealth},
+		st/.style={draw, line width=0.8pt, rounded corners=2pt, fill=blue!8,
+			minimum width=2.8cm, minimum height=0.9cm, font=\small, align=center},
+		mem/.style={draw, line width=0.8pt, rounded corners=2pt, fill=orange!12,
+			minimum width=1.5cm, minimum height=4.8cm, font=\small, align=center},
+		lb/.style={font=\footnotesize}
+		]
+		\node[mem] (mem) at (-2.6,0.1) {内存\\[4pt]程序\\数据\\（二进制）};
+		
+		\node[st] (s1) at (3.2,2.0)  {1\quad 取指令};
+		\node[st] (s2) at (3.2,0.6)  {2\quad 取数据};
+		\node[st] (s3) at (3.2,-0.8) {3\quad 执行运算};
+		\node[st] (s4) at (3.2,-2.2) {4\quad 存回结果};
+		
+		\draw[->] (mem.east |- 0,2.0) -- node[above, lb] {取指令} (s1.west);
+		\draw[->] (mem.east |- 0,0.6) -- node[above, lb] {取数据} (s2.west);
+		\draw[->] (s4.west) -- node[above, lb] {送结果} (mem.east |- 0,-2.2);
+		
+		\draw[->] (s1) -- (s2);
+		\draw[->] (s2) -- (s3);
+		\draw[->] (s3) -- (s4);
+		
+		\draw[->] (s4.east) -- (6.2,-2.2) -- (6.2,2.0) -- (s1.east);
+		\node[lb, align=center] at (6.95,0) {取下一条\\指令};
+		
+		\node[lb] at (3.2,2.95) {在 CPU 的控制下，自动取指并执行};
+	\end{tikzpicture}
+	\caption{计算机的基本工作原理（取指—执行循环）}
+\end{figure}
+
 \subsection{指令、指令系统、程序}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.6\textwidth]{figure/3.1.1.pdf}
+	\includegraphics[width=0.7\textwidth]{figure/3.1.1.pdf}
 	\caption{指令、指令系统、程序}
 	\label{fig:指令指令系统程序}
 \end{figure}
@@ -186,6 +228,10 @@
 	\item \textbf{输出设备}：将计算机运算结果转换为人们熟悉的信息。
 \end{enumerate}
 
+\subsection{主机系统的逻辑结构}
+
+中央处理器（\textbf{CPU}），\textbf{存储器}，输入/输出接口（\textbf{I/O 接口}），\textbf{总线}。
+
 \subsection{计算机系统的概念结构}
 
 \begin{center}
@@ -297,7 +343,7 @@ CPU 内部的总线称为内部总线，CPU、存储器和 I/O 接口之间的�
 	parr/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black}
 }
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
 	\begin{minipage}[t]{0.48\textwidth}
 		\vspace{0pt}
@@ -338,7 +384,7 @@ CPU 内部的总线称为内部总线，CPU、存储器和 I/O 接口之间的�
 	\end{minipage}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 	\centering
 	\begin{minipage}[t]{0.48\textwidth}
 		\vspace{0pt}

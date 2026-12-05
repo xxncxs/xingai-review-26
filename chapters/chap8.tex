@@ -6,14 +6,17 @@
 
 \textbf{计算机网络}是【\textcolor{red}{多台计算机、终端、外部设备}】【\textcolor{red}{用通信线路}】【互连起来，实现彼此通信，资源共享】 的【\textcolor{blue}{体系}】。
 
+\vspace{-10pt}
+
 \subsection{计算机网络的功能}
 
 \begin{enumerate}
-	\item 数据通信
-	\item 资源共享
-	\item 分布处理
+	\item \textbf{数据通信}
+	\item \textbf{资源共享}
+	\item \textbf{分布处理}
 \end{enumerate}
 
+\vspace{-10pt}
 
 \subsection{计算机网络三要素}
 
@@ -23,11 +26,15 @@
 	\item 网络协议
 \end{enumerate}
 
+\vspace{-10pt}
+
 \section{网络协议及其三要素}
 
 \subsection{网络协议}
 
 \textbf{网络协议}【\textbf{定义并实现}】【\textcolor{red}{网络通信}】 的【\textcolor{blue}{一组规则和参数}】， 【\textbf{控制}】【\textcolor{red}{计算机之间、因特网之间的所有的通信活动}】
+
+\vspace{-10pt}
 
 \subsection{三要素}
 
@@ -37,7 +44,13 @@
 	\item \textbf{时序}：规定了操作的执行顺序。解决“什么时候”做以及做的“先后执行”问题。
 \end{enumerate}
 
-\section{OSI 参考模型（Open System Interconnection，OSI）和 TCP/IP 模型}
+\vspace{-10pt}
+
+\section{TCP/IP协议}
+
+即\textcolor{blue}{传输控制协议/网际协议}，是因特网\textbf{最基本的协议}、 因特网国际互联网络的\textbf{基础}，由\textcolor{red}{网络层的 IP 协议}和\textcolor{red}{传输层的 TCP 协议}共同组成
+
+\section{OSI（开放系统互联）和TCP/IP参考模型}
 
 \vspace{-10pt}
 
@@ -119,19 +132,117 @@
 
 \subsection{典型拓扑结构}
 
-见7.4.2
+网型、星型、复合型、环型、总线型、树型。
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		nd/.style={circle, draw=black, line width=0.7pt, minimum size=4mm,
+			inner sep=0pt, fill=white},
+		lk/.style={line width=0.7pt},
+		idlbl/.style={font=\small, text=black!85}
+		]
+		% ---------- 网型 ----------
+		\begin{scope}[shift={(0,0)}]
+			\foreach \a in {90,162,234,306,18} \node[nd] (m\a) at (\a:0.85) {};
+			\foreach \p/\q in {90/162,90/234,90/306,90/18,162/234,162/306,162/18,234/306,234/18,306/18}
+			\draw[lk] (m\p) -- (m\q);
+			\node[idlbl] at (0,-1.55) {网型};
+		\end{scope}
+		
+		% ---------- 星型 ----------
+		\begin{scope}[shift={(3.4,0)}]
+			\node[nd] (s0) at (0,0) {};
+			\foreach \a in {90,162,234,306,18} {
+				\node[nd] (s\a) at (\a:0.85) {};
+				\draw[lk] (s0) -- (s\a);
+			}
+			\node[idlbl] at (0,-1.55) {星型};
+		\end{scope}
+		
+		% ---------- 复合型 ----------
+		\begin{scope}[shift={(6.9,0)}]
+			\node[nd] (c0) at (0,0) {};
+			\foreach \a in {45,135,225,315} {
+				\node[nd] (c\a) at (\a:0.80) {};
+				\draw[lk] (c0) -- (c\a);
+				\foreach \t/\s in {L/-26,R/26} {
+					\pgfmathsetmacro{\ang}{\a+\s}
+					\node[nd] (l\a\t) at ([shift={(\ang:0.62)}] c\a) {};
+					\draw[lk] (c\a) -- (l\a\t);
+				}
+			}
+			\node[idlbl] at (0,-1.55) {复合型};
+		\end{scope}
+		
+		% ---------- 环型 ----------
+		\begin{scope}[shift={(0,-3.2)}]
+			\foreach \a in {90,162,234,306,18} \node[nd] (r\a) at (\a:0.85) {};
+			\foreach \p/\q in {90/162,162/234,234/306,306/18,18/90}
+			\draw[lk] (r\p) -- (r\q);
+			\node[idlbl] at (0,-1.55) {环型};
+		\end{scope}
+		
+		% ---------- 总线型 ----------
+		\begin{scope}[shift={(3.4,-3.2)}]
+			\draw[lk] (-1.15,0) -- (1.15,0);
+			\foreach \x in {-0.9,-0.3,0.3,0.9} {
+				\draw[lk] (\x,0) -- (\x,0.62);
+				\node[nd] at (\x,0.62) {};
+			}
+			\foreach \x in {-0.6,0,0.6} {
+				\draw[lk] (\x,0) -- (\x,-0.62);
+				\node[nd] at (\x,-0.62) {};
+			}
+			\node[idlbl] at (0,-1.55) {总线型};
+		\end{scope}
+		
+		% ---------- 树型 ----------
+		\begin{scope}[shift={(6.9,-3.2)}]
+			\node[nd] (t0) at (0,1.0) {};
+			\node[nd] (t1) at (-0.5,0.32) {};
+			\node[nd] (t2) at (0.5,0.32) {};
+			\node[nd] (t3) at (-0.92,-0.35) {};
+			\node[nd] (t4) at (-0.3,-0.35) {};
+			\node[nd] (t5) at (0.3,-0.35) {};
+			\node[nd] (t6) at (0.92,-0.35) {};
+			\foreach \p/\q in {t0/t1,t0/t2,t1/t3,t1/t4,t2/t5,t2/t6} \draw[lk] (\p) -- (\q);
+			\node[idlbl] at (0,-1.55) {树型};
+		\end{scope}
+	\end{tikzpicture}
+	\caption{通信网的基本结构}
+	\label{fig:通信网的基本结构}
+\end{figure}
 
 \section{介质访问控制方法}
 
-以太方法、令牌方法、 FDDE 方法、异步传输模式方法
+\textbf{以太方法}、\textbf{令牌方法}、 \textbf{FDDE 方法}、\textbf{异步传输模式方法}
 
 \section{IP地址}
+
+\vspace{-10pt}
+
+\subsection{概念及特点}
+
+\textbf{IP 地址}是互联网协议地址（Internet Protocol Address）。
+
+\vspace{5pt}
+
+\begin{enumerate}
+	\item 每台主机都必须有一个唯一的 IP 地址。
+	\item IP 地址是一个逻辑地址。
+	\item 因特网上的 IP 地址具有全球唯一性。
+\end{enumerate}
+
+\vspace{-10pt}
+
+\subsection{分类及特点}
 
 IPv4 共 32 位，采用点分十进制表示。共分为 A～E 类，常用的为 A、B、C 类。
 
 \begin{center}
 	\footnotesize
-	\renewcommand{\arraystretch}{1.2}
+	\renewcommand{\arraystretch}{1.0}
 	\begin{tabular}{@{}l c c m{2.3cm} c m{2.5cm} m{2.8cm}@{}}
 		\toprule
 		\textbf{地址类型} & \textbf{特征值} & \textbf{网络号位数} & \textbf{可包容网络数} & \textbf{主机号位数} & \textbf{可包容主机数} & \textbf{地址范围} \\
@@ -150,7 +261,8 @@ IPv4 共 32 位，采用点分十进制表示。共分为 A～E 类，常用的�
 
 注：D 类地址的特征位是 1110（224-239），E 类地址的特征位是 11110（240-255）。
 
-\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 重要补充}]
+\begin{tcolorbox}[introductionsty, fontupper=\upshape, title={\bfseries 重要补充},
+	top=4pt, bottom=4pt, before skip=4pt, after skip=4pt]
 	\textbf{127.X.X.X} 为环回网络（从网络层绕回传输层）。
 	
 	\vspace{4pt}
@@ -158,3 +270,22 @@ IPv4 共 32 位，采用点分十进制表示。共分为 A～E 类，常用的�
 	B 类：适合中型网络，如大企业、政府\\
 	C 类：适合小型网络，如中小型企业、家庭网络
 \end{tcolorbox}
+
+\vspace{-20pt}
+
+\section{物联网及其原理}
+
+\vspace{-7pt}
+
+\textbf{物联网}是：通过射频识别（RFID）、红外感应器、全球定位系统、激光扫描器等信息传感设备，按约定的协议，把任何物品与互联网连接起来，进行信息交换和通讯，以实现智能识别、定位、跟踪、监控和管理的一种网络。
+
+\textbf{物联网的实现原理如下：}
+
+\begin{enumerate}
+	\item \textbf{标识}：\\	
+	物体属性分为静态属性（存储在 RFID 标签）和动态属性（传感器实时探测后存储在RFID中）。	
+	\item \textbf{信息读取和转换}：\\	
+	物联网中需要特定的识别设备完成对物体属性的读取，并将信息转换为适合网络传输的数据格式。	
+	\item \textbf{中央信息处理系统完成信息计算}：\\	
+	信息通过网络传输到信息处理中心，由中央信息处理系统完成物体通信的相关计算。
+\end{enumerate}

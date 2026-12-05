@@ -17,25 +17,26 @@
 \end{center}
 
 \begin{center}
-	\renewcommand{\arraystretch}{1.4}
+	\renewcommand{\arraystretch}{1.2}
 	\begin{tabular}{@{}lccc@{}}
 		\toprule[1pt]
 		& \textbf{手工管理阶段} & \textbf{文件系统阶段} & \textbf{数据库系统阶段} \\
 		\midrule[0.6pt]
-		时间 & 50 年代中期以前 & 50 末\textasciitilde 60 中 & 60 年代末以后 \\
-		数据管理者 & 人工 & 文件系统 & DBMS \\
-		数据形式 & 不长期保存 & 以文件保存 & 结构化数据 \\
-		独立性 & 无 & 弱 & 强 \\
-		共享性 & 无 & 差、冗余大 & 高、冗余小 \\
+		\textbf{时间} & 50 年代中期以前 & 50 末\textasciitilde 60 中 & 60 年代末以后 \\
+		\textbf{数据管理者} & 人工 & 文件系统 & DBMS \\
+		\textbf{数据形式} & 不长期保存 & 以文件保存 & 结构化数据 \\
+		\textbf{独立性} & 无 & 弱 & 强 \\
+		\textbf{共享性} & 无 & 差、冗余大 & 高、冗余小 \\
 		\bottomrule[1pt]
 	\end{tabular}
 \end{center}
 
 \section{数据库的基本概念}
 
-\begin{itemize}[label=,leftmargin=0pt,itemsep=4pt]
-	\item \textbf{数据库（DB）}：存储设备上合理存放、相关联、有结构的数据集合。
-	\item \textbf{数据库管理系统（DBMS）}：位于用户与操作系统之间、负责建立和维护数据库的软件。
+\begin{itemize}
+	\item \textbf{数据}：能输入到计算机并被计算机程序处理的所有\textbf{介质}的总称。
+	\item \textbf{数据库（DB）}：以一定形式存储在计算机中的数据的集合。
+	\item \textbf{数据库管理系统（DBMS）}：【用户】与【操作系统】之间的【数据管理软件】，主要功能是【建立、维护】【数据库】、【接受并完成】【用户对数据库的各种访问请求】。
 	\item \textbf{数据库系统（DBS）}：引入 DB 和 DBMS 后的整个软硬件系统。
 	\item \textbf{数据库应用系统（DBAS）}：数据库系统 + 应用程序。
 \end{itemize}
@@ -70,8 +71,6 @@
 \end{center}
 
 \section{数据库的体系结构}
-
-\subsection{三级模式结构}
 
 \begin{enumerate}
 	\item \textbf{外模式}
@@ -118,20 +117,20 @@
 	\end{tikzpicture}
 \end{center}
 
-\subsection{两级映像}
+这之中，概念模式可分别与内/外模式组成\textbf{二级映像}：
 
 \begin{enumerate}
 	\item 外模式/概念模式映像
 	\item 概念模式/内模式映像
 \end{enumerate}
 
-\section{数据模型}
+\vspace{-10pt}
 
-\subsection{数据模型的概念}
+\section{数据模型及其组成要素}
 
 \textbf{数据模型}是【现实世界数据特征】的\textbf{抽象}。
 
-\subsection{数据模型的组成要素}
+\subsection{数据模型的三个组成要素}
 
 \begin{enumerate}
 	\item \textbf{数据结构：}对系统静态特征的描述，是带有结构的数据元素的集合，描述数据之间的联系。
@@ -154,7 +153,7 @@
 	\end{tikzpicture}
 \end{center}
 
-\subsection{关系数据模型}
+\section{关系数据模型}
 
 \begin{enumerate}
 	\item \textbf{关系：}一个关系就是一张\textbf{二维表}。
@@ -184,7 +183,7 @@
 	\end{tikzpicture}
 \end{center}
 
-\subsection{概念数据模型}
+\section{概念数据模型}
 
 \begin{enumerate}
 	\item \textbf{概念：}概念模型是从现实世界到数据世界的一个中间层次，是数据库设计的重要工具。
@@ -192,9 +191,7 @@
 	\item \textbf{二元联系：}只有两个实体集参与的联系。有 $1{:}1$ 联系（one-to-one）、$1{:}m$ 联系（one-to-many）和 $m{:}n$ 联系（many-to-many）。
 \end{enumerate}
 
-\subsubsection{实体—联系数据模型（Entity-Relationship Data Model，E-R 模型）}
-
-\textbf{图素和图例}：
+\subsection{实体—联系数据模型（Entity-Relationship Data Model，E-R 模型）}
 
 \tikzset{
 	erEnt/.style={draw, line width=0.8pt, minimum width=2.2cm, minimum height=0.8cm, inner sep=2pt},
@@ -203,10 +200,10 @@
 }
 
 \begin{center}
-	\renewcommand{\arraystretch}{1.8}
+	\renewcommand{\arraystretch}{1.6}
 	\begin{tabular}{@{}ccc@{}}
-		\toprule[1pt]
-		\textbf{图素} & \textbf{图例} & \textbf{含义} \\
+		\toprule[1pt]\noalign{\vskip-6pt}
+		\textbf{图素} & \textbf{图例} & \textbf{含义} \\[-6pt]
 		\midrule[0.6pt]
 		实体 & \tikz[baseline=-0.5ex]{\node[erEnt]{实体名};}  & 客观存在并可相互区分的事物 \\
 		属性 & \tikz[baseline=-0.5ex]{\node[erAttr]{属性名};} & 实体所具有的某一特征 \\
