@@ -1,0 +1,155 @@
+\chapter{操作系统}
+
+\section{操作系统的概念}
+
+【直接运行】在【\textcolor{red}{裸机}】上的【\textcolor{blue}{最基本的系统软件}】 ，任何其他软件都要在操作系统支撑下运行。
+
+是【计算机硬件】与【其他软件】 /【用户】与【计算机】的\textcolor{red}{接口}。
+
+\section{操作系统的功能}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{figure/5.1.1.pdf}
+	\caption{操作系统的功能}
+	\label{fig:操作系统的功能}
+\end{figure}
+
+\section{操作系统结构}
+
+模块组合结构、层次结构、虚拟机结构、微内核结构
+
+\section{操作系统的基本类型}
+
+\begin{enumerate}
+	\item 批处理操作系统\\
+	采用批处理方式处理作业，将一批作业有序的排在一起形成一个工作流，计算机系统自
+	动地、顺序地执行作业流。
+	\item 分时操作系统\\
+	允许多个用户通过终端同时联机使用主机。\\
+	\textbf{宏观上}：同时为多个用户服务。\\
+	\textbf{微观上}：轮流为多个用户服务（时间片轮转）
+	\item 分布式操作系统\\
+	负责全系统的资源分配和调度，为用户提供统一的操作界面。
+	\item 实时操作系统
+	\item 网络操作系统
+	\item 嵌入式操作系统
+\end{enumerate}
+
+\section{程序、进程、线程}
+
+\subsection{程序和进程区别}
+
+\begin{center}
+	\begin{tikzpicture}[
+		p/.style={draw, line width=0.8pt, rounded corners=3pt, fill=blue!5, text=blue!45!black,
+			minimum width=4.2cm, minimum height=1.1cm, align=center, font=\normalsize, inner sep=3pt},
+		q/.style={draw, line width=0.8pt, rounded corners=3pt, fill=orange!8, text=orange!45!black,
+			minimum width=3.6cm, minimum height=0.9cm, align=center, font=\normalsize, inner sep=3pt},
+		a/.style={-{Stealth[length=2.8mm]}, line width=1pt, draw=black}
+		]
+		\node[p] (prog) at (0,0) {程序 \texttt{hello.exe}\\ {\footnotesize 磁盘上的指令集}};
+		
+		\node[q] (p1) at (7.4,1.35) {进程 A（运行中）};
+		\node[q] (p2) at (7.4,0)    {进程 B（运行中）};
+		\node[q] (p3) at (7.4,-1.35){进程 C（运行中）};
+		
+		\draw[a] (prog.east) -- node[above,font=\footnotesize]{执行} (p1.west);
+		\draw[a] (prog.east) -- (p2.west);
+		\draw[a] (prog.east) -- (p3.west);
+		
+		\node[font=\footnotesize, text=black!70] at (0,-1.35) {静态·长期·不并发};
+		\node[font=\footnotesize, text=black!70] at (7.4,-2.25) {动态·短暂·并发};
+		\node[font=\footnotesize, text=black!70] at (3.4,-3.1)
+		{一个程序多次执行 $\Rightarrow$ 多个进程};
+	\end{tikzpicture}
+\end{center}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.5}
+	\begin{tabular}{@{}lll@{}}
+		\toprule[1pt]
+		& \textbf{程序} & \textbf{进程} \\
+		\midrule[0.6pt]
+		状态 & 静态 & 动态 \\
+		存在 & 长期保存，可脱离机器 & 暂时，运行结束即消亡 \\
+		并发 & 无 & 有，会竞争资源 \\
+		对应 & 1 个程序 $\to$ 多进程 & 1 进程可含多程序 \\
+		\bottomrule[1pt]
+	\end{tabular}
+\end{center}
+
+\subsection{进程与线程}
+
+\subsubsection{进程的概念}
+
+\textbf{进程}是一个具有一定独立功能的程序关于某个数据集合的一次运行活动。
+
+一个进程是一个程序对某个数据集的执行过程，是分配资源的【基本单位】。
+
+简单的说，\textbf{程序的一次执行就是一个进程}。
+
+\begin{center}
+	\begin{tikzpicture}[
+		prog/.style={draw, line width=0.8pt, rounded corners=3pt, fill=blue!6, text=blue!45!black,
+			minimum width=3.4cm, minimum height=1.1cm, align=center, inner sep=3pt},
+		data/.style={draw, line width=0.8pt, rounded corners=3pt, fill=green!6, text=green!40!black,
+			minimum width=2.9cm, minimum height=1.1cm, align=center, inner sep=3pt},
+		proc/.style={draw, line width=1pt, rounded corners=3pt, fill=orange!10, text=orange!50!black,
+			minimum width=4.6cm, minimum height=1.9cm, align=center, inner sep=3pt},
+		a/.style={-{Stealth[length=2.8mm]}, line width=1pt, draw=black}
+		]
+		\node[prog] (p1) at (0,1.5)  {程序\\{\footnotesize 编辑功能}};
+		\node[font=\Large] at (2.15,1.5) {$+$};
+		\node[data] (d1) at (4.3,1.5) {数据集 X};
+		\node[proc] (c1) at (10.1,1.5) {进程 1\\{\footnotesize 运行中}\\[2pt]{\footnotesize 资源分配的基本单位}};
+		
+		\node[prog] (p2) at (0,-1.5)  {程序\\{\footnotesize 编辑功能}};
+		\node[font=\Large] at (2.15,-1.5) {$+$};
+		\node[data] (d2) at (4.3,-1.5) {数据集 Y};
+		\node[proc] (c2) at (10.1,-1.5) {进程 2\\{\footnotesize 运行中}\\[2pt]{\footnotesize 资源分配的基本单位}};
+		
+		\draw[a] (d1.east) -- node[above,font=\footnotesize]{一次运行} (c1.west);
+		\draw[a] (d2.east) -- node[above,font=\footnotesize]{一次运行} (c2.west);
+		
+		\node[font=\footnotesize, text=black!70, align=center] at (5.0,-3.1)
+		{程序相同、数据集合不同 $\Rightarrow$ 两个不同的进程};
+	\end{tikzpicture}
+\end{center}
+
+\subsubsection{线程的概念}
+
+\textbf{线程}是【系统分配处理器时间资源】的\textbf{基本单元}，或者说\textbf{进程}之内【独立执行】的一个\textbf{单元}。
+
+\subsubsection{进程的不同状态及其相互转化}
+
+\begin{center}
+	\begin{tikzpicture}[
+		st/.style={draw, line width=1pt, rounded corners=4pt, minimum width=4.4cm, minimum height=1.9cm,
+			align=center, inner sep=3pt},
+		rdy/.style={st, fill=blue!6, text=blue!45!black},
+		run/.style={st, fill=orange!10, text=orange!50!black},
+		wai/.style={st, fill=gray!8, text=black!70},
+		a/.style={-{Stealth[length=3mm]}, line width=1pt, draw=black}
+		]
+		\node[rdy] (ready) at (0,0)     {\textbf{就绪状态}\\[2pt]{\footnotesize 已获得除 CPU 外的全部资源}\\{\footnotesize 得到 CPU 即可执行}};
+		\node[run] (run)   at (6.8,0)   {\textbf{运行状态}\\[2pt]{\footnotesize 已获得 CPU 及其他一切资源}\\{\footnotesize 正在运行}};
+		\node[wai] (wait)  at (6.8,-4.4){\textbf{等待状态}\\[2pt]{\footnotesize 某资源未满足，运行受阻}\\{\footnotesize 暂停，等待资源}};
+		
+		% 就绪 → 运行
+		\draw[a] (ready.east) -- node[above,font=\footnotesize]{进程调度} (run.west);
+		
+		% 运行 → 就绪（时间片）
+		\draw[a] (6.0,-0.95) .. controls (6.0,-2.1) and (1.8,-2.1) .. (1.8,-0.95)
+		node[midway,below,font=\footnotesize]{时间片用完};
+		
+		% 运行 → 等待
+		\draw[a] (run.south) -- node[right,font=\footnotesize]{等待资源} (wait.north);
+		
+		% 等待 → 就绪
+		\draw[a] (wait.west) -- (-1.2,-4.4) -- node[above,pos=0.4,font=\footnotesize]{获得资源} (-1.2,-0.95);
+		
+		% 终止
+		\draw[a] (7.9,0.95) -- (9.6,2.5) node[right,font=\footnotesize]{终止};
+	\end{tikzpicture}
+\end{center}
