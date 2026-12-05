@@ -1,0 +1,226 @@
+\chapter{信息安全基础}
+
+\section{信息安全}
+
+\subsection{概念}
+
+\textbf{信息安全}指人类信息空间与信息资源的安全。
+
+\subsection{要求}
+
+保证信息的可靠性、可用性、完整性、不可抵赖性、可控性。
+
+\section{信息安全的主要技术}
+
+\subsection*{信息安全的主要技术}
+
+\begin{enumerate}
+	\item \textbf{访问控制技术}
+	
+	通过建立制定安全管理制度和措施，\textbf{限制}对网络系统的\textcolor{blue}{物理接触}，\textbf{限制}对信息的\textcolor{blue}{在线访问}，设置用户权限以实现。
+	
+	\item \textbf{数据加密技术}
+	
+	通过加密算法与密钥实现数据的\textbf{机密化}
+	
+	（数字签名技术、数字证明书技术、身份认证技术、防火墙技术都属于数据加密技术的范畴。）
+	
+	\item \textbf{数字签名技术}
+	
+	\textbf{模拟}现实生活中的笔迹签名，了\textbf{保证信息的完整性和真实性}，证明数据的\textcolor{red}{不可否认性}。
+	
+	\item \textbf{数字证明书技术}
+	
+	通过\textcolor{red}{可信的第三方机构}，\textbf{审核}用户的身份信息和公开钥信息，进行数字签名使其他用户可以利用该可信的第三方机构的公开钥进行签名\textbf{验证}\textcolor{blue}{目标用户的身份信息}。
+	
+	\item \textbf{身份认证技术}
+	
+	在网络环境中，通过对\textcolor{red}{用户身份}的\textbf{控制}来保障网络资源的安全性是一条非常重要的策略。
+	
+	主要采用的认证方法有：
+	\begin{enumerate}[label=\alph*)]
+		\item 基于主体特征的认证（磁卡、IC 卡，指纹、视网膜等信息）
+		\item 口令机制（一次性口令、加密口令、限定次数口令）
+		\item 基于公开密钥的认证（身份认证协议 Kerberos、安全套接层协议 SSL、安全电子交易协议 SET）
+	\end{enumerate}
+	
+	\item \textbf{防火墙技术}
+	
+	在某个指定网络（Intranet）和网络外部（Internet）之间构建网络通信的监控系统，用于\textbf{监控}所有进、出网络的\textcolor{blue}{数据流和来访者}，以达到保障网络安全的目的。
+	
+	防火墙技术从原理上可以分为包过滤技术和代理服务器技术。
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		line width=0.8pt, >={Stealth},
+		bx/.style={draw, line width=0.8pt, minimum width=1.7cm, minimum height=0.9cm,
+			font=\small, align=center},
+		el/.style={draw, line width=0.8pt, ellipse, minimum width=1.7cm,
+			minimum height=0.85cm, font=\small, align=center},
+		lb/.style={font=\small}
+		]
+		\node[bx] (p1) at (0.9,0)  {明文};
+		\node[bx] (c1) at (4.3,0)  {密文};
+		\node[bx] (c2) at (7.6,0)  {密文};
+		\node[bx] (p2) at (11.0,0) {明文};
+		\node[el] (key) at (5.95,2.3) {密钥};
+		
+		\draw[->] (p1.east) -- (c1.west);
+		\draw[->] (c2.east) -- (p2.west);
+		
+		\draw[->] (key.west) -- (2.6,2.3) -- (2.6,0);
+		\draw[->] (key.east) -- (9.3,2.3) -- (9.3,0);
+		
+		\node[lb, anchor=east] at (2.42,1.30) {加密};
+		\node[lb, anchor=west] at (9.48,1.30) {解密};
+	\end{tikzpicture}
+	\caption{单钥加密体制}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		line width=0.8pt, >={Stealth},
+		bx/.style={draw, line width=0.8pt, minimum width=1.7cm, minimum height=0.9cm,
+			font=\small, align=center},
+		el/.style={draw, line width=0.8pt, ellipse, minimum width=2.0cm,
+			minimum height=0.9cm, font=\small, align=center},
+		lb/.style={font=\small}
+		]
+		\node[bx] (p1) at (0.9,0)  {明文};
+		\node[bx] (c1) at (4.3,0)  {密文};
+		\node[bx] (c2) at (7.6,0)  {密文};
+		\node[bx] (p2) at (11.0,0) {明文};
+		
+		\node[draw, line width=0.8pt, diamond, aspect=2.6, inner sep=2pt,
+		font=\small] (ca) at (5.95,3.9) {认证中心};
+		\node[el] (ke) at (2.6,2.0) {加密密钥};
+		\node[el] (kd) at (9.3,2.0) {解密密钥};
+		
+		\draw[->] (p1.east) -- (c1.west);
+		\draw[->] (c2.east) -- (p2.west);
+		
+		\draw[->] (ca.west) -- (2.6,3.9) -- (ke.north);
+		\draw[->] (ca.east) -- (9.3,3.9) -- (kd.north);
+		
+		\draw[->] (ke.south) -- (2.6,0);
+		\draw[->] (kd.south) -- (9.3,0);
+		
+		\node[lb] at (3.15,4.22) {公钥（证书）};
+		\node[lb] at (8.75,4.22) {私钥（智能卡）};
+		\node[lb, anchor=east] at (2.42,1.05) {加密};
+		\node[lb, anchor=west] at (9.48,1.05) {解密};
+	\end{tikzpicture}
+	\caption{双钥加密体制}
+\end{figure}
+
+\section{网络安全的特征}
+
+\begin{enumerate}
+	\item \textbf{保密性}：信息不泄露给非授权用户或供其利用的特征。
+	\item \textbf{完整性}：数据未经授权不能进行改变的特征。
+	\item \textbf{可用性}：可被授权用户访问并按需求使用的特征。
+	\item \textbf{可控性}：对信息的传播及内容具有控制能力的特征。
+\end{enumerate}
+
+\section{信息安全、计算机安全和网络安全的关系}
+
+\textbf{信息、计算机和网络是三位一体、不可分割的整体。}信息的采集、加工、存储是以计算机为载体的，而信息的共享、传输、发布则依赖于网络系统。
+
+\textbf{如果能够保障并实现网络信息的安全，就可以保障和实现计算机系统的安全和信息安全。}因此，网络信息安全的内容也就包含了计算机安全和信息安全的内容。
+
+\textbf{信息安全均指网络信息安全。}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={rectangle, draw, rounded corners, fill=blue!10, text width=2.7cm,
+			align=center, minimum height=1cm, font=\small},
+		core/.style={rectangle, draw, fill=red!15, text width=2.2cm, align=center,
+			minimum height=1.1cm, font=\small\bfseries},
+		arrow/.style={-{Stealth[scale=1.2]}, thick},
+		lab/.style={font=\footnotesize, sloped}
+		]
+		\node[core] (info) at (0,0) {信息（核心）};
+		
+		\node[box] (comp) at (-4.2,1.9) {计算机（载体）\\ 采集/加工/存储};
+		\node[box] (net)  at (-4.2,-1.9){网络（依赖）\\ 共享/传输/发布};
+		
+		\node[box, fill=green!10] (sys_sec)  at (4.2,1.9)  {计算机安全};
+		\node[box, fill=green!10] (info_sec) at (4.2,-1.9) {信息安全};
+		
+		\node[box, fill=orange!20] (net_sec) at (0,3.4) {网络信息安全};
+		
+		\draw[arrow] (comp) -- node[lab, above] {支撑} (info);
+		\draw[arrow] (net)  -- node[lab, below] {依赖} (info);
+		
+		\draw[arrow, dashed] (net_sec) -- node[lab, above, pos=0.62] {保障并包含} (sys_sec);
+		\draw[arrow, dashed] (net_sec) -- node[lab, above=13pt, pos=0.42] {保障并包含} (info_sec);
+		
+		\draw[arrow, <->] (sys_sec) -- node[right=4pt, font=\footnotesize, align=left] {合并\\统称} (info_sec);
+	\end{tikzpicture}
+	\caption{信息、计算机与网络安全逻辑关系图}
+\end{figure}
+
+\section{计算机病毒}
+
+\subsection{计算机病毒的概念}
+
+在计算机程序中插入的\textcolor{red}{能破坏计算机功能或者毁坏数据}，影响计算机使用，并\textcolor{blue}{能自我复制的程序代码}。
+
+\subsection{计算机病毒的特征}
+
+\begin{itemize}
+	\item \textbf{感染性}：能自我复制并感染其他程序或文件。
+	\item \textbf{破坏性}：对系统数据、硬件或网络造成不同程度的损害。
+	\item \textbf{潜伏性}：进入系统后不立即发作，可长期隐藏在合法文件中。
+	\item \textbf{传递性}：能够通过网络、移动存储设备等途径传播扩散。
+	\item \textbf{隐蔽性}：通常依附于正常程序或使用伪装技术，不易被察觉。
+	\item \textbf{可触发性}：病毒的发作往往需要满足特定的条件（如特定日期、特定操作）。
+	\item \textbf{表现性}：发作时会有外部表现（比如用户能观察到图标异常、电脑运行速度减慢等）。
+\end{itemize}
+
+\section{计算机病毒的传染途径}
+
+\begin{enumerate}
+	\item \textbf{被动传播途径}
+	\begin{itemize}[leftmargin=1.5em]
+		\item 引进的计算机系统和软件中带有病毒（引进系统自带等）；
+		\item 下载、执行染有病毒的游戏软件或其他应用程序（下载到染毒软件）；
+		\item 非法拷贝中毒；
+		\item 计算机生产、经营单位销售的机器和软件有病毒；
+		\item 维修部门交叉感染；
+		\item 通过网络、电子邮件等方式传入。
+	\end{itemize}
+	
+	\vspace{0.5em}
+	
+	\item \textbf{主动传播途径}
+	\begin{itemize}[leftmargin=1.5em]
+		\item 无线射入
+		\item 有线注入
+		\item 接口输入
+		\item 炮弹击入（漏洞攻击）
+		\item 先机植入（预装在硬件与软件上）
+	\end{itemize}
+\end{enumerate}
+
+\section{预防和清理计算机病毒}
+
+\subsection{预防计算机病毒}
+
+\begin{enumerate}
+	\item \textbf{来源把关}：不要轻易下载来路不明的软件。
+	\item \textbf{定期查杀}：定期查杀病毒；发现病毒症状，立即用杀毒软件进行病毒清除。
+	\item \textbf{异常断网}：当发现上网速度比平时慢许多时（网速异常），应立即挂断网络，再对系统进行杀毒处理。
+\end{enumerate}
+
+\subsection{清理计算机病毒}
+
+\begin{enumerate}
+	\item \textbf{软件编程法}：使用特定的杀毒软件清除计算机病毒（用户使用自己编制的或市面上现成的特定杀毒软件）。
+	\item \textbf{系统再生法}：清除系统内病毒的最有效方法，即重新进行磁盘的分区和磁盘格式化。
+	\item \textbf{手工操作法}：由专业人员手动删除病毒代码。适用于没有解毒软件或者被感染的磁盘空间较少的情况。\textbf{优点}是简单、快捷；\textbf{缺点}是错误率较高。
+\end{enumerate}

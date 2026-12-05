@@ -11,6 +11,7 @@
 \subsubsection{基本模型}
 
 \begin{center}
+	\scalebox{0.96}{%
 	\begin{tikzpicture}[
 		bx/.style={draw, line width=0.9pt, minimum width=2.4cm, minimum height=0.9cm,
 			align=center, inner sep=3pt},
@@ -49,12 +50,12 @@
 		
 		\node[lbl, anchor=west] (n4) at (11.15,-1.4) {接收消息};
 		\draw[note] (n4.west) -- (dst.east);
-	\end{tikzpicture}
+	\end{tikzpicture}}
 \end{center}
 
 \section{通信的分类}
 
-\subsubsection{模拟通信系统模型}
+\subsection{模拟通信系统模型}
 
 \begin{center}
 	\begin{tikzpicture}[
@@ -83,7 +84,7 @@
 	\end{tikzpicture}
 \end{center}
 
-\subsubsection{数字通信系统模型}
+\subsection{数字通信系统模型}
 
 \begin{center}
 	\begin{tikzpicture}[
