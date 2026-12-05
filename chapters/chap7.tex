@@ -1,0 +1,270 @@
+\chapter{通讯技术基础}
+
+\section{通信}
+
+\subsection{通信的概念}
+
+用【任何方法】通过【任何媒介】将【\textbf{信息}】【从一地传到另一地】
+
+\subsection{通信系统模型}
+
+\subsubsection{基本模型}
+
+\begin{center}
+	\begin{tikzpicture}[
+		bx/.style={draw, line width=0.9pt, minimum width=2.4cm, minimum height=0.9cm,
+			align=center, inner sep=3pt},
+		ar/.style={-{Stealth[length=2.8mm]}, line width=1pt, draw=black},
+		note/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=black!70},
+		lbl/.style={font=\small, text=black!85}
+		]
+		\node[bx] (src)   at (0,3)      {信息源};
+		\node[bx] (tx)    at (4.8,3)    {发送设备};
+		\node[bx] (ch)    at (4.8,0.9)  {信道};
+		\node[bx] (rx)    at (4.8,-1.4) {接收设备};
+		\node[bx] (dst)   at (9.6,-1.4) {收信者};
+		\node[bx, minimum width=2.0cm] (noise) at (0,0.9) {噪声源};
+		
+		\draw[ar] (src) -- (tx);
+		\draw[ar] (tx)  -- (ch);
+		\draw[ar] (ch)  -- (rx);
+		\draw[ar] (rx)  -- (dst);
+		\draw[ar] (noise) -- (ch);
+		
+		% 虚线框
+		\draw[dashed, line width=0.8pt] (-1.6,3.95) rectangle (6.4,2.05);
+		\node[anchor=south east, font=\small, text=black!85] at (6.4,4.0) {\textbf{发送端}};
+		\draw[dashed, line width=0.8pt] (2.6,-2.35) rectangle (11.0,-0.45);
+		\node[anchor=north west, font=\small, text=black!85] at (2.6,-2.4) {\textbf{接收端}};
+		
+		% 四条说明
+		\node[lbl] (n1) at (-3.6,2.2) {产生消息};
+		\draw[note] (n1.north east) -- ($(src.west)+(0,-0.05)$);
+		
+		\node[lbl] (n2) at (1.2,4.9) {将消息转化为信号};
+		\draw[note] (n2.south) -- (tx.north west);
+		
+		\node[lbl] (n3) at (6.9,-3.0) {将信号转化为消息};
+		\draw[note] (n3.north) -- (rx.south east);
+		
+		\node[lbl, anchor=west] (n4) at (11.15,-1.4) {接收消息};
+		\draw[note] (n4.west) -- (dst.east);
+	\end{tikzpicture}
+\end{center}
+
+\section{通信的分类}
+
+\subsubsection{模拟通信系统模型}
+
+\begin{center}
+	\begin{tikzpicture}[
+		bx/.style={draw, line width=0.9pt, minimum width=2.4cm, minimum height=0.9cm,
+			align=center, inner sep=3pt},
+		ar/.style={-{Stealth[length=2.8mm]}, line width=1pt, draw=black}
+		]
+		\node[bx] (src)  at (0,3)      {信息源};
+		\node[bx] (mod)  at (4.6,3)    {调制器};
+		\node[bx] (ch)   at (4.6,0.9)  {信道};
+		\node[bx] (dem)  at (4.6,-1.4) {解调器};
+		\node[bx] (dst)  at (9.2,-1.4) {收信者};
+		\node[bx, minimum width=2.0cm] (noise) at (0,0.9) {噪声源};
+		
+		\draw[ar] (src) -- (mod);
+		\draw[ar] (mod) -- (ch);
+		\draw[ar] (ch)  -- (dem);
+		\draw[ar] (dem) -- (dst);
+		\draw[ar] (noise) -- (ch);
+		
+		\draw[dashed, line width=0.8pt] (-1.7,3.95) rectangle (6.2,2.05);
+		\node[anchor=south east, font=\small, text=black!85] at (6.2,4.0) {\textbf{发送端}};
+		
+		\draw[dashed, line width=0.8pt] (2.4,-2.35) rectangle (10.5,-0.45);
+		\node[anchor=north west, font=\small, text=black!85] at (2.4,-2.4) {\textbf{接收端}};
+	\end{tikzpicture}
+\end{center}
+
+\subsubsection{数字通信系统模型}
+
+\begin{center}
+	\begin{tikzpicture}[
+		bx/.style={draw, line width=0.9pt, minimum width=1.9cm, minimum height=0.8cm,
+			align=center, inner sep=3pt, font=\normalsize},
+		ar/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, draw=black},
+		note/.style={line width=0.6pt, draw=black!70},
+		lbl/.style={font=\small, text=black!85, align=center}
+		]
+		\node[bx] (src) at (0.4,3.4)  {信息源};
+		\node[bx] (se)  at (3.3,3.4)  {信源编码};
+		\node[bx] (ce)  at (3.3,2.0)  {信道编码};
+		\node[bx] (mod) at (6.3,2.0)  {调制器};
+		
+		\node[bx] (ch)  at (6.3,-0.6) {信道};
+		\node[bx, minimum width=1.9cm] (noise) at (3.6,-0.6) {噪声源};
+		
+		\node[bx] (dem) at (6.3,-2.8) {解调器};
+		\node[bx] (cd)  at (9.0,-2.8) {信道译码};
+		\node[bx] (sd)  at (9.0,-4.2) {信源译码};
+		\node[bx] (dst) at (11.3,-4.2){收信者};
+		
+		\draw[ar] (src) -- (se);
+		\draw[ar] (se)  -- (ce);
+		\draw[ar] (ce)  -- (mod);
+		\draw[ar] (mod) -- (ch);
+		\draw[ar] (noise) -- (ch);
+		\draw[ar] (ch)  -- (dem);
+		\draw[ar] (dem) -- (cd);
+		\draw[ar] (cd)  -- (sd);
+		\draw[ar] (sd)  -- (dst);
+		
+		\draw[dashed, line width=0.8pt] (-1.2,4.25) rectangle (7.6,0.95);
+		\node[anchor=south east, font=\small, text=black!85] at (7.6,4.3) {\textbf{发送端}};
+		\draw[dashed, line width=0.8pt] (4.6,-1.95) rectangle (12.6,-5.0);
+		\node[anchor=north west, font=\small, text=black!85] at (4.6,-5.05) {\textbf{接收端}};
+		
+		\node[lbl] (n1) at (2.2,5.7) {解决快慢问题\\提高传输有效性};
+		\draw[note] (n1.south) -- (se.north west);
+		
+		\node[lbl] (n2) at (0.2,-0.4) {提高传输可靠性\\解决好坏问题};
+		\draw[note] (n2.north east) -- (ce.south west);
+	\end{tikzpicture}
+\end{center}
+
+\subsection{其他分类方式}
+
+\begin{enumerate}
+	\item 按传输媒质:有线通信、无线通信
+	\begin{itemize}
+		\item 有线介质:双绞线、同轴电缆、光缆、光纤
+		\item 无线介质:微波信道、红外线、激光
+		\item \textcolor{red}{兼具信源与信道功能的存储信道}：U盘等
+	\end{itemize}
+	\item 按信道中所传信号的特征:模拟通信系统、数字通信系统
+	\item 按工作频段:长波通信、中波通信、短波通信、微波通信
+	\item 按调制方式:基带传输、频带(调制)传输
+	\item 按业务不同:话务通信、非话务通信
+	\item 按通信者是否运动:移动通信、固定通信
+\end{enumerate}
+
+\section{通信的方式}
+
+\subsection{通信根据传送方向和时间分类}
+
+\begin{enumerate}
+	\item \textbf{单工通信}（不可实现双向通信）：任何时刻信息单向传输
+	
+	发送端和接收端的身份是固定的，发送端只能发送信息、接收端只能接收信息。
+	
+	举例：广播、电视、遥控、遥测。
+	
+	\item \textbf{半双工通信}（可实现双向通信）：同一时刻信息单向传输
+	
+	在同一时间只有一方能接收信息、一方能发送信息，不能同时进行，必须轮流交替进行。
+	
+	举例：对讲机。
+	
+	\item \textbf{全双工通信}（实现双向通信）：同一时刻信息双向传输
+	
+	在同一时间双方都能发送和接收信息，可以同时进行。
+	
+	举例：电话。
+\end{enumerate}
+
+\subsection{通信根据信号排序的分类}
+
+\begin{enumerate}
+	\item 串行通信
+	\item 并行通信
+\end{enumerate}
+
+\section{通信网与移动通信}
+
+\subsection{通信网的构成要素}
+
+通信终端设备、传输设备、节点（交换）设备。
+
+\subsection{通信网的基本结构}
+
+网型、星型、复合型、环型、总线型、树型。
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		nd/.style={circle, draw=black, line width=0.7pt, minimum size=4mm,
+			inner sep=0pt, fill=white},
+		lk/.style={line width=0.7pt},
+		idlbl/.style={font=\small, text=black!85}
+		]
+		% ---------- 网型 ----------
+		\begin{scope}[shift={(0,0)}]
+			\foreach \a in {90,162,234,306,18} \node[nd] (m\a) at (\a:0.85) {};
+			\foreach \p/\q in {90/162,90/234,90/306,90/18,162/234,162/306,162/18,234/306,234/18,306/18}
+			\draw[lk] (m\p) -- (m\q);
+			\node[idlbl] at (0,-1.55) {网型};
+		\end{scope}
+		
+		% ---------- 星型 ----------
+		\begin{scope}[shift={(3.4,0)}]
+			\node[nd] (s0) at (0,0) {};
+			\foreach \a in {90,162,234,306,18} {
+				\node[nd] (s\a) at (\a:0.85) {};
+				\draw[lk] (s0) -- (s\a);
+			}
+			\node[idlbl] at (0,-1.55) {星型};
+		\end{scope}
+		
+		% ---------- 复合型 ----------
+		\begin{scope}[shift={(6.9,0)}]
+			\node[nd] (c0) at (0,0) {};
+			\foreach \a in {45,135,225,315} {
+				\node[nd] (c\a) at (\a:0.80) {};
+				\draw[lk] (c0) -- (c\a);
+				\foreach \t/\s in {L/-26,R/26} {
+					\pgfmathsetmacro{\ang}{\a+\s}
+					\node[nd] (l\a\t) at ([shift={(\ang:0.62)}] c\a) {};
+					\draw[lk] (c\a) -- (l\a\t);
+				}
+			}
+			\node[idlbl] at (0,-1.55) {复合型};
+		\end{scope}
+		
+		% ---------- 环型 ----------
+		\begin{scope}[shift={(0,-3.2)}]
+			\foreach \a in {90,162,234,306,18} \node[nd] (r\a) at (\a:0.85) {};
+			\foreach \p/\q in {90/162,162/234,234/306,306/18,18/90}
+			\draw[lk] (r\p) -- (r\q);
+			\node[idlbl] at (0,-1.55) {环型};
+		\end{scope}
+		
+		% ---------- 总线型 ----------
+		\begin{scope}[shift={(3.4,-3.2)}]
+			\draw[lk] (-1.15,0) -- (1.15,0);
+			\foreach \x in {-0.9,-0.3,0.3,0.9} {
+				\draw[lk] (\x,0) -- (\x,0.62);
+				\node[nd] at (\x,0.62) {};
+			}
+			\foreach \x in {-0.6,0,0.6} {
+				\draw[lk] (\x,0) -- (\x,-0.62);
+				\node[nd] at (\x,-0.62) {};
+			}
+			\node[idlbl] at (0,-1.55) {总线型};
+		\end{scope}
+		
+		% ---------- 树型 ----------
+		\begin{scope}[shift={(6.9,-3.2)}]
+			\node[nd] (t0) at (0,1.0) {};
+			\node[nd] (t1) at (-0.5,0.32) {};
+			\node[nd] (t2) at (0.5,0.32) {};
+			\node[nd] (t3) at (-0.92,-0.35) {};
+			\node[nd] (t4) at (-0.3,-0.35) {};
+			\node[nd] (t5) at (0.3,-0.35) {};
+			\node[nd] (t6) at (0.92,-0.35) {};
+			\foreach \p/\q in {t0/t1,t0/t2,t1/t3,t1/t4,t2/t5,t2/t6} \draw[lk] (\p) -- (\q);
+			\node[idlbl] at (0,-1.55) {树型};
+		\end{scope}
+	\end{tikzpicture}
+	\caption{通信网的基本结构}
+\end{figure}
+
+\subsection{移动通信的概念}
+
+通信双方或至少有一方是处在移动中进行信息交流的通信。
