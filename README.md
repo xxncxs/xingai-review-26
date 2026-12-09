@@ -1,37 +1,64 @@
-<!-- Author : Dongsheng Deng & Liam Huang & Ran Wang-->
-<!-- Program Email: elegantlatex2e@gmail.com (inactive) & ranwang.osbert@outlook.com -->
+# 信概复习 26
 
-[Github](https://github.com/ElegantLaTeX/ElegantBook) | [CTAN](https://ctan.org/pkg/elegantbook) | [Download](https://github.com/ElegantLaTeX/ElegantBook/releases) | 
+《信息学科概论》（大一）期末复习资料，LaTeX 排版，十章覆盖全部考点。
 
-![License](https://img.shields.io/ctan/l/elegantbook.svg) ![CTAN Version](https://img.shields.io/ctan/v/elegantbook.svg) ![Github Version](https://img.shields.io/github/release/ElegantLaTeX/ElegantBook.svg) ![Repo Size](https://img.shields.io/github/repo-size/ElegantLaTeX/ElegantBook.svg)
+主要依据《信息学概论重点整理》《25 信息学概论仅勾重点参考》《25 秋信概回忆版》三份速通群内文件、教材、每章教学 PPT，以及老师提供的《信息学科概论习题》整理而成。
 
--------
+## 内容
 
-# ElegantBook: 优美的 LaTeX 书籍模板 An Elegant LaTeX Template for Books 
+| 章 | 标题 |
+|---|---|
+| 1 | 信息科学与技术基础 |
+| 2 | 计算机基础知识 |
+| 3 | 计算机硬件系统 |
+| 4 | 计算机软件 |
+| 5 | 操作系统 |
+| 6 | 数据库基本原理 |
+| 7 | 通讯技术基础 |
+| 8 | 计算机网络基础 |
+| 9 | 自动化技术基础 |
+| 10 | 信息安全基础 |
 
-ElegantBook 是为 LaTeX 书籍写作而设计的模板，由 [Ethan Deng](https://github.com/EthanDeng) 和 [Liam Huang](https://github.com/Liam0205) 创立，而后由 [Ethan Deng](https://github.com/EthanDeng)、[乙醇](https://github.com/syvshc)和[死抠](https://github.com/sikouhjw)维护。自2026年起，由[啸行](https://github.com/OsbertWang)负责维护和发行。如果你有其他问题、建议或者报告 bug，可以提交 issues 或者加入我们的 QQ 用户交流群：692108391。
+另附 [26秋信概回忆版.pdf](26秋信概回忆版.pdf)：2026 年秋季学期考试题目回忆，题目清单版。
 
-ElegantBook is a template designed for LaTeX book writing, created by [Ethan Deng](https://github.com/EthanDeng) and [Liam Huang](https://github.com/Liam0205), and later maintained by [Ethan Deng](https://github.com/EthanDeng), [ethanol](https://github.com/syvshc), and [sikouhjw](https://github.com/sikouhjw). Since 2026, [Osbert Wang](https://github.com/OsbertWang) has been responsible for its maintenance and distribution. If you have any questions, suggestions, or need to report bugs, feel free to submit issues or join our QQ user group: 692108391.
+## 已发布版本
 
-**本模板自 2023 年 1 月 1 日起停止维护，并不建议使用，但鉴于用户群体庞大，自 2026 年起重新发布。为保证之前版本的用户仍能查阅说明文档，本说明文档保留了过往信息。**
+| 文件 | 说明 |
+|---|---|
+| [1.0.0.pdf](1.0.0.pdf) | 正式版，十章完成，修正错别字，补全操作系统功能 |
+| [0.1.0-beta.3.pdf](0.1.0-beta.3.pdf) | 测试版最后一版 |
+| [0.1.0-beta.2.pdf](0.1.0-beta.2.pdf) | 测试版 |
+| [0.1.0-beta.1.pdf](0.1.0-beta.1.pdf) | 测试版 |
+| [0.1.0-alpha.4.pdf](0.1.0-alpha.4.pdf) | 预览版 |
+| [0.1.0-alpha.3.pdf](0.1.0-alpha.3.pdf) | 预览版 |
+| [0.1.0-alpha.2.pdf](0.1.0-alpha.2.pdf) | 预览版 |
 
-**This template was discontinued as of January 1, 2023, and its use was not recommended. However, due to its large user base, it has been re-released since 2026. To ensure that users of previous versions can still access the documentation, this documentation retains past information.**
+版本号遵循语义化版本：`alpha` 阶段补充章节，`beta` 阶段校对与排版，`1.0.0` 为定稿。
 
-## 致谢 Acknowledgement
+## 构建
 
-特别感谢 [sikouhjw](https://github.com/sikouhjw) 和 [syvshc](https://github.com/syvshc) 长期以来对于 Github 上 issue 的快速回应，以及各个社区论坛对于 ElegantLaTeX 相关问题的回复。特别感谢 ChinaTeX 以及 [LaTeX 工作室](http://www.latexstudio.net/)对于本系列模板的大力宣传与推广。
+需要 TeX Live（XeLaTeX + biber + latexmk）。
 
-Thank [sikouhjw](https://github.com/sikouhjw) and [syvshc](https://github.com/syvshc) for their quick response to Github issues and continuously support work for ElegantLaTeX community. Thank ChinaTeX and [LaTeX Studio](http://www.latexstudio.net/) for their promotion. 
+```powershell
+latexmk -xelatex elegantbook-cn.tex    # 生成 elegantbook-cn.pdf
+clear.bat                              # 清理中间文件
+```
 
-## 协议 License
+编译产物 `elegantbook-cn.pdf` 不入库，需要发布的版本另存为纯版本号文件名后提交。
 
-本模板发布遵循 LaTeX 项目公共许可证 1.3 c 或更高版本。
-如果是衍生作品，请务必加入协议声明和模板信息（github、CTAN 地址）。
+## 目录结构
 
-This work is released under the LaTeX Project Public License, v1.3c or later.
+```
+elegantbook-cn.tex   主文件：封面信息、十章装配
+chapters/            正文 chap1–chap10
+figure/              正文插图
+image/               封面与配图
+elegantbook.cls      排版模板（ElegantBook 4.7）
+reference.bib        参考文献
+build.lua            ElegantBook 自带的 l3build 脚本
+*.pdf                各版本的成品
+```
 
-## 衍生品 Derivative Works
+## 许可
 
-+ [ElegantBookdown](https://github.com/XiangyunHuang/ElegantBookdown)：[XiangyunHuang](https://github.com/XiangyunHuang) 开发并维护的基于 ElegantBook 的 Bookdown 模板。
-+ [bookdownplus](https://github.com/pzhaonet/bookdownplus)：应网友要求，[pzhaonet](https://github.com/pzhaonet) 在 bookdownplus 收录了 ElegantPaper 模板，并为 Mac 做了字体适配。
-+ [PanBook](https://github.com/annProg/PanBook)：[annProg](https://github.com/annProg) 开发并维护的基于 Markdown 写作的工作流，收录了 ElegantBook 和 ElegantPaper 模板。
+排版模板 [ElegantBook](https://github.com/ElegantLaTeX/ElegantBook) 遵循 LaTeX Project Public License 1.3c，见 [License](License)。正文内容仅供复习交流使用。
